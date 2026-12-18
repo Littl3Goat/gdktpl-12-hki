@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập GDKTPL 12 – Đề cương Cuối HKI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #0b101b;
+      --bg-card: #121a2b;
+      --bg-subtle: #182238;
+      --border-hairline: rgba(148, 163, 184, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+    }
+    html.light {
+      color-scheme: light;
+      --bg-page: #f5f3ff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-subtle: #f1f5f9;
+      --border-hairline: rgba(99, 102, 241, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --shadow-card: 0 12px 30px -12px rgba(79, 70, 229, 0.14);
+    }
+    html {
+      font-size: 115%;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'San Francisco', 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    strong, b, .font-bold, .font-extrabold, .font-semibold {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'San Francisco', 'Inter', system-ui, sans-serif;
+      font-weight: 700 !important;
+    }
+    html.light body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(196, 181, 253, 0.42), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(165, 243, 252, 0.4), transparent 38%),
+        radial-gradient(circle at 80% 90%, rgba(253, 230, 138, 0.28), transparent 42%),
+        #f8f7ff;
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .mode-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mode-card:hover {
+      box-shadow: 0 18px 34px -14px rgba(79, 70, 229, 0.24);
+    }
+    .card-bg-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+      z-index: 0;
+    }
+    .card-bg-art svg {
+      position: absolute;
+      right: -14px;
+      bottom: -14px;
+      width: 150px;
+      height: 150px;
+      opacity: 0.22;
+      filter: blur(1.6px);
+      transform: rotate(-8deg);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .mode-card:hover .card-bg-art svg {
+      transform: rotate(-3deg) scale(1.06);
+      opacity: 0.32;
+    }
+    .card-bg-tint {
+      position: absolute;
+      inset: 0;
+      opacity: 0.9;
+    }
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+    .passage-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid #6366f1;
+      line-height: 1.75;
+    }
+    .btn-choice {
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-choice:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(99, 102, 241, 0.7);
+      background-color: rgba(99, 102, 241, 0.08);
+    }
+    .btn-choice:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-good {
+      animation: pulseGood 0.35s ease;
+    }
+    @keyframes pulseGood {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    .kw {
+      background: rgba(250, 204, 21, 0.2);
+      color: #fde047;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 600;
+    }
+    html.light .kw {
+      background: #fef08a;
+      color: #854d0e;
+    }
+    /* High-contrast light mode surface & typography tuning */
+    html.light .text-white { color: #0f172a !important; }
+    html.light .text-slate-100 { color: #1e293b !important; }
+    html.light .text-slate-200 { color: #334155 !important; }
+    html.light .text-slate-300 { color: #475569 !important; }
+    html.light .text-slate-400 { color: #64748b !important; }
+    html.light .text-indigo-200, html.light .text-indigo-300 { color: #4338ca !important; }
+    html.light .text-emerald-100, html.light .text-emerald-200, html.light .text-emerald-300 { color: #065f46 !important; }
+    html.light .text-amber-100, html.light .text-amber-200, html.light .text-amber-300 { color: #92400e !important; }
+    html.light .text-rose-100, html.light .text-rose-200, html.light .text-rose-300 { color: #9f1239 !important; }
+    html.light .text-cyan-100, html.light .text-cyan-200, html.light .text-cyan-300 { color: #0e7490 !important; }
+    html.light .text-slate-500 { color: #64748b !important; }
+    html.light .bg-slate-800,
+    html.light .bg-slate-800\/80,
+    html.light .bg-slate-800\/70,
+    html.light .bg-slate-800\/65,
+    html.light .bg-slate-800\/60 { background-color: #f1f5f9 !important; }
+    html.light .bg-slate-900\/75,
+    html.light .bg-slate-900\/70,
+    html.light .bg-slate-900\/60,
+    html.light .bg-slate-900\/40,
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-950\/60 { background-color: #f8fafc !important; }
+    html.light .bg-emerald-500\/20,
+    html.light .bg-emerald-500\/15,
+    html.light .bg-emerald-500\/10 { background-color: #ecfdf5 !important; }
+    html.light .bg-rose-500\/20,
+    html.light .bg-rose-500\/15,
+    html.light .bg-rose-500\/10 { background-color: #fff1f2 !important; }
+    html.light .bg-amber-500\/10 { background-color: #fffbeb !important; }
+    html.light .bg-indigo-950\/40 { background-color: #eef2ff !important; }
+    html.light .border-slate-800,
+    html.light .border-slate-700,
+    html.light .border-slate-700\/80,
+    html.light .border-slate-700\/70,
+    html.light .border-slate-600 { border-color: #e2e8f0 !important; }
+    html.light .border-emerald-400,
+    html.light .border-emerald-500\/40,
+    html.light .border-emerald-500\/35 { border-color: #34d399 !important; }
+    html.light .border-rose-400,
+    html.light .border-rose-500\/40,
+    html.light .border-rose-500\/35 { border-color: #fb7185 !important; }
+    html.light button.bg-indigo-600,
+    html.light button.bg-emerald-600,
+    html.light button.bg-rose-600,
+    html.light button.bg-gradient-to-r { color: #ffffff !important; }
+    html.light button.bg-indigo-600 *,
+    html.light button.bg-emerald-600 *,
+    html.light button.bg-rose-600 * { color: #ffffff !important; }
+    html.light .btn-choice:hover:not(:disabled) { background-color: #eef2ff !important; }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- App Wrapper -->
+  <div class="w-full max-w-3xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-3 mb-6">
+      <button id="btn-home" onclick="showHome()" class="flex items-center text-left group focus:outline-none">
+        <span class="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-indigo-300 transition-colors">9488</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-theme" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối"
+          class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg id="icon-theme-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-theme-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" title="Bật/tắt âm thanh"
+          class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+        <button onclick="openResetModal()" title="Đặt lại tiến độ"
+          class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-view" class="fade-in"></main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-slate-700 fade-in">
+      <h3 class="text-lg font-bold text-white mb-2">Đặt lại tiến độ ôn tập?</h3>
+      <p class="text-sm text-slate-300 mb-5">Điểm cao nhất, danh sách câu sai và trạng thái các thẻ tự luận đã nắm sẽ bị xóa khỏi trình duyệt này.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors">
+          Hủy
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors">
+          Xóa tiến độ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DỮ LIỆU ĐỀ CƯƠNG (BÀI 1, 4, 6 - SGK KNTTVCS LỚP 12)
+    // =========================================================
+    const MCQ_DATA = [
+      {
+        id: "mcq_1", num: "1", bai: "Bài 1",
+        q: "Phát triển kinh tế là quá trình tăng tiến toàn diện của nền kinh tế, bao gồm tăng trưởng kinh tế ổn định, tiến bộ xã hội và yếu tố nào sau đây?",
+        options: [
+          "Gia tăng sản lượng và duy trì mức phân phối thu nhập hiện có.",
+          "Ổn định tuyệt đối tỉ giá hối đoái và mở rộng quy mô sản xuất.",
+          "Chuyển dịch cơ cấu kinh tế hợp lý.",
+          "Gia tăng thu nhập và ưu tiên mở rộng những ngành sử dụng nhiều tài nguyên."
+        ],
+        ans: 2,
+        exp: "Phát triển kinh tế gồm 3 nội dung chính: tăng trưởng kinh tế, chuyển dịch cơ cấu kinh tế hợp lí và tiến bộ xã hội."
+      },
+      {
+        id: "mcq_2", num: "2", bai: "Bài 1",
+        q: "Để đánh giá trình độ phát triển con người một cách tổng hợp thông qua ba khía cạnh cơ bản là sức khỏe, giáo dục và thu nhập, các tổ chức quốc tế sử dụng chỉ số nào sau đây?",
+        options: ["Chỉ số HDI.", "Hệ số Gini.", "Chỉ số GDP thực tế.", "Tỉ lệ lạm phát cơ bản."],
+        ans: 0,
+        exp: "HDI (Human Development Index) đo lường phát triển con người qua tuổi thọ/sức khỏe, giáo dục và thu nhập."
+      },
+      {
+        id: "mcq_3", num: "3", bai: "Bài 1",
+        q: "Theo công thức tính GDP theo phương pháp chi tiêu, thành phần nào phản ánh chi tiêu của chính phủ?",
+        options: ["Thành phần C", "Thành phần I", "Thành phần G", "Thành phần X-M"],
+        ans: 2,
+        exp: "Trong GDP = C + I + G + (X - M), G (Government) là chi tiêu của chính phủ."
+      },
+      {
+        id: "mcq_4", num: "4", bai: "Bài 1",
+        q: "Yếu tố nào tạo nên sự khác biệt cơ bản giữa GNI và GDP?",
+        options: [
+          "Chi tiêu của chính phủ cho quốc phòng và an ninh.",
+          "Chênh lệch thu nhập nhân tố ròng với nước ngoài.",
+          "Các khoản đầu tư của doanh nghiệp vào máy móc.",
+          "Chi tiêu cuối cùng của các hộ gia đình trong nước."
+        ],
+        ans: 1,
+        exp: "GNI = GDP + thu nhập nhân tố ròng từ nước ngoài (phần chênh lệch giữa thu nhập tạo ra ở nước ngoài và chi trả ra nước ngoài)."
+      },
+      {
+        id: "mcq_5", num: "5", bai: "Bài 4",
+        q: "Nhóm dịch vụ xã hội cơ bản bao gồm lĩnh vực nào?",
+        options: [
+          "Y tế, giáo dục, nhà ở và nước sạch, thông tin.",
+          "Chỉ giao dịch chứng khoán.",
+          "Chỉ nhập khẩu máy móc.",
+          "Chỉ quảng cáo sản phẩm."
+        ],
+        ans: 0,
+        exp: "Các dịch vụ xã hội cơ bản gồm: giáo dục, y tế, nhà ở, nước sạch và thông tin."
+      },
+      {
+        id: "mcq_6", num: "6", bai: "Bài 4",
+        q: "Hoạt động nào sau đây thuộc về chính sách trợ giúp xã hội?",
+        options: [
+          "Chi trả lương hưu cho người lao động đã hết tuổi lao động.",
+          "Trợ cấp đột xuất cho các nạn nhân bị ảnh hưởng bởi bão lụt.",
+          "Cho người lao động vay vốn ưu đãi để tạo việc làm tại chỗ.",
+          "Xây dựng trường học và bệnh viện tại các vùng sâu vùng xa."
+        ],
+        ans: 1,
+        exp: "Trợ giúp xã hội gồm trợ giúp thường xuyên và trợ giúp đột xuất (như cứu trợ thiên tai, bão lụt)."
+      },
+      {
+        id: "mcq_7", num: "7", bai: "Bài 4",
+        q: "Chủ thể nào thực hiện các chính sách, chương trình của an sinh xã hội?",
+        options: [
+          "Chỉ có các cơ quan của Chính phủ.",
+          "Nhà nước và các lực lượng xã hội.",
+          "Các doanh nghiệp và người lao động.",
+          "Các tổ chức phi chính phủ quốc tế."
+        ],
+        ans: 1,
+        exp: "An sinh xã hội do Nhà nước giữ vai trò chủ đạo cùng với sự tham gia của các lực lượng xã hội."
+      },
+      {
+        id: "mcq_8", num: "8", bai: "Bài 6",
+        q: "Toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với xã hội bằng những chính sách và việc làm cụ thể, mang lại ảnh hưởng tích cực đến xã hội, cộng đồng và phát triển bền vững quốc gia là nội dung của khái niệm nào?",
+        options: [
+          "Tư cách pháp lí của doanh nghiệp.",
+          "Hoạt động kinh tế của doanh nghiệp.",
+          "Văn hóa kinh doanh của doanh nghiệp.",
+          "Trách nhiệm xã hội của doanh nghiệp."
+        ],
+        ans: 3,
+        exp: "Đây là định nghĩa đầy đủ của trách nhiệm xã hội của doanh nghiệp trong SGK KNTTVCS 12."
+      },
+      {
+        id: "mcq_9", num: "9", bai: "Bài 6",
+        q: "Trách nhiệm xã hội của doanh nghiệp không bao gồm hình thức nào dưới đây?",
+        options: ["Trách nhiệm pháp lí.", "Trách nhiệm nhân văn.", "Trách nhiệm kinh tế.", "Trách nhiệm tự chủ."],
+        ans: 3,
+        exp: "4 hình thức trách nhiệm xã hội của doanh nghiệp gồm: kinh tế, pháp lí, đạo đức và nhân văn (không có 'trách nhiệm tự chủ')."
+      },
+      {
+        id: "mcq_10", num: "10", bai: "Bài 4",
+        q: "Trong hệ thống chính sách an sinh xã hội ở nước ta hiện nay, một trong những chính sách dịch vụ xã hội cơ bản là dịch vụ",
+        options: ["thu đổi ngoại tệ.", "hỗ trợ pháp lý.", "giáo dục tối thiểu.", "hỗ trợ việc làm."],
+        ans: 2,
+        exp: "Giáo dục tối thiểu là một trong các dịch vụ xã hội cơ bản."
+      },
+      {
+        id: "mcq_11", num: "11", bai: "Bài 1",
+        q: "Sự chuyển dịch cơ cấu ngành kinh tế theo hướng tích cực thể hiện ở chỉ tiêu: tỉ trọng ngành công nghiệp, dịch vụ trong GDP tăng lên, tỉ trọng ngành nông nghiệp giảm xuống nhưng giá trị tuyệt đối của các ngành đều",
+        options: ["giảm.", "bằng nhau.", "tăng.", "chênh lệch."],
+        ans: 2,
+        exp: "Chuyển dịch tích cực là tỉ trọng nông nghiệp giảm nhưng giá trị tuyệt đối của tất cả các ngành đều tăng."
+      },
+      {
+        id: "mcq_12", num: "12", bai: "Bài 1",
+        q: "Sự khác biệt căn bản nhất giữa phát triển kinh tế và tăng trưởng kinh tế thể hiện ở chỗ nào?",
+        options: [
+          "Tăng trưởng kinh tế chỉ xét sự thay đổi về lượng, còn phát triển kinh tế xét cả lượng và chất.",
+          "Tăng trưởng kinh tế diễn ra trong ngắn hạn, còn phát triển kinh tế là một quá trình dài hạn.",
+          "Tăng trưởng kinh tế do nhà nước quyết định, còn phát triển kinh tế do thị trường điều tiết.",
+          "Tăng trưởng kinh tế tập trung vào công nghiệp, phát triển kinh tế chú trọng vào ngành dịch vụ."
+        ],
+        ans: 0,
+        exp: "Tăng trưởng chỉ là tăng về lượng (quy mô sản lượng), còn phát triển bao gồm cả lượng và chất (cơ cấu + tiến bộ xã hội)."
+      },
+      {
+        id: "mcq_13", num: "13", bai: "Bài 1",
+        q: "Tại sao việc chuyển dịch cơ cấu kinh tế theo hướng tăng tỉ trọng ngành công nghiệp và dịch vụ lại được xem là một tiêu chí của phát triển kinh tế?",
+        options: [
+          "Vì nó cho thấy nền kinh tế đã thoát ly hoàn toàn khỏi ngành nông nghiệp truyền thống.",
+          "Vì nó phản ánh sự tiến bộ về khoa học công nghệ, nâng cao năng suất lao động xã hội.",
+          "Vì chỉ có ngành công nghiệp và dịch vụ mới có khả năng tạo ra việc làm cho người dân.",
+          "Vì đây là yêu cầu bắt buộc của tất cả các tổ chức kinh tế quốc tế khi tham gia hội nhập."
+        ],
+        ans: 1,
+        exp: "Công nghiệp và dịch vụ phát triển phản ánh trình độ khoa học – công nghệ và năng suất lao động cao hơn."
+      },
+      {
+        id: "mcq_14", num: "14", bai: "Bài 4",
+        q: "Ngày 5/9/2026, tại tỉnh G khánh thành Trường nội trú Tiểu học và Trung học cơ sở X, có phòng học và nhà ở học sinh. Hoạt động này thể hiện chính sách an sinh xã hội nào?",
+        options: [
+          "Chính sách bảo hiểm xã hội.",
+          "Chính sách trợ giúp xã hội đột xuất.",
+          "Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.",
+          "Chính sách bảo đảm các dịch vụ xã hội cơ bản."
+        ],
+        ans: 3,
+        exp: "Đầu tư trường học và nhà ở cho học sinh thuộc chính sách bảo đảm dịch vụ xã hội cơ bản về giáo dục."
+      },
+      {
+        id: "mcq_15", num: "15", bai: "Bài 4",
+        q: "Hỗ trợ người dân giảm thiểu rủi ro khi bị ốm đau, tai nạn lao động, tuổi già… nằm trong nhóm chính sách an sinh xã hội nào?",
+        options: [
+          "Chính sách về bảo hiểm.",
+          "Chính sách trợ giúp xã hội.",
+          "Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo.",
+          "Chính sách bảo đảm các dịch vụ xã hội cơ bản."
+        ],
+        ans: 0,
+        exp: "BHXH, BHYT, bảo hiểm tai nạn lao động… giúp phòng ngừa, giảm thiểu rủi ro khi ốm đau, tuổi già."
+      },
+      {
+        id: "mcq_16", num: "16", bai: "Bài 4",
+        q: "Nhà nước triển khai chương trình hỗ trợ vốn vay ưu đãi cho hộ nghèo phát triển sản xuất, kinh doanh. Chính sách này có ý nghĩa gì đối với công tác an sinh xã hội?",
+        options: [
+          "Làm cho người dân phụ thuộc hoàn toàn vào sự hỗ trợ của Nhà nước.",
+          "Tạo điều kiện để người nghèo phát triển kinh tế, tăng thu nhập và từng bước thoát nghèo.",
+          "Bảo đảm mọi hộ nghèo đều trở thành doanh nghiệp.",
+          "Thay thế hoàn toàn các chính sách trợ giúp xã hội."
+        ],
+        ans: 1,
+        exp: "Vốn vay ưu đãi giúp người nghèo chủ động phát triển sinh kế, tăng thu nhập và thoát nghèo bền vững."
+      },
+      {
+        id: "mcq_17", num: "17", bai: "Bài 4",
+        q: "Việc thực hiện tốt các chính sách an sinh xã hội góp phần hạn chế tình trạng phân hóa giàu nghèo trong xã hội vì lí do nào?",
+        options: [
+          "Làm cho tất cả người dân có mức thu nhập bằng nhau.",
+          "Xóa bỏ hoàn toàn sự khác biệt về điều kiện sống giữa các vùng miền.",
+          "Hỗ trợ những nhóm yếu thế, tạo cơ hội tiếp cận các nguồn lực và dịch vụ thiết yếu cho người dân.",
+          "Bảo đảm mọi người dân đều được nhận trợ cấp thường xuyên."
+        ],
+        ans: 2,
+        exp: "An sinh xã hội giúp nhóm yếu thế tiếp cận nguồn lực và dịch vụ thiết yếu, từ đó thu hẹp chênh lệch giàu nghèo."
+      },
+      {
+        id: "mcq_18", num: "18", bai: "Bài 6",
+        q: "Công ty C trích một phần lợi nhuận để xây dựng nhà tình thương, trao học bổng cho học sinh nghèo và hỗ trợ đồng bào bị thiên tai. Những hoạt động này thể hiện trách nhiệm nào của doanh nghiệp?",
+        options: ["Trách nhiệm pháp lí.", "Trách nhiệm kinh tế.", "Trách nhiệm nhân văn.", "Trách nhiệm sản xuất."],
+        ans: 2,
+        exp: "Các hoạt động thiện nguyện, hỗ trợ cộng đồng mang tính tự nguyện là trách nhiệm nhân văn."
+      },
+      {
+        id: "mcq_19", num: "19", bai: "Bài 6",
+        q: "Công ty P cho rằng việc hoàn thành nghĩa vụ nộp thuế và tuân thủ các quy định của pháp luật đồng nghĩa với việc đã thực hiện đầy đủ trách nhiệm xã hội của doanh nghiệp. Nhận định nào dưới đây đánh giá đúng quan điểm của Công ty P?",
+        options: [
+          "Đúng, vì trách nhiệm xã hội của doanh nghiệp chỉ phát sinh từ các quy định của pháp luật.",
+          "Đúng, vì trách nhiệm pháp lí có thể thay thế cho các hình thức trách nhiệm xã hội khác.",
+          "Chưa đúng, vì trách nhiệm xã hội còn bao gồm trách nhiệm kinh tế, đạo đức và nhân văn.",
+          "Chưa đúng, vì hoạt động thiện nguyện mới là căn cứ duy nhất để đánh giá trách nhiệm xã hội."
+        ],
+        ans: 2,
+        exp: "Tuân thủ pháp luật mới chỉ là trách nhiệm pháp lí; doanh nghiệp còn có trách nhiệm kinh tế, đạo đức và nhân văn."
+      },
+      {
+        id: "mcq_20", num: "20", bai: "Bài 6",
+        q: "Nhận định nào sau đây là sai khi nói về mối quan hệ giữa các khía cạnh của trách nhiệm xã hội doanh nghiệp?",
+        options: [
+          "Doanh nghiệp chỉ cần thực hiện tốt trách nhiệm nhân văn là đủ uy tín.",
+          "Thực hiện tốt trách nhiệm kinh tế là cơ sở để thực hiện các trách nhiệm khác.",
+          "Trách nhiệm pháp lí là yêu cầu tối thiểu, mang tính bắt buộc đối với mọi doanh nghiệp.",
+          "Trách nhiệm đạo đức và nhân văn giúp nâng cao hình ảnh của doanh nghiệp."
+        ],
+        ans: 0,
+        exp: "Trách nhiệm nhân văn không thể thay thế cho trách nhiệm kinh tế, pháp lí và đạo đức."
+      },
+      {
+        id: "mcq_21", num: "21", bai: "Bài 6",
+        q: "Một doanh nghiệp sản xuất thực phẩm sử dụng một loại chất phụ gia mới chưa nằm trong danh mục cấm của pháp luật, nhưng đã có nhiều khuyến cáo khoa học về nguy cơ ảnh hưởng xấu đến sức khỏe người tiêu dùng. Hành vi cố tình đưa sản phẩm ra thị trường đã vi phạm trực tiếp khía cạnh nào?",
+        options: [
+          "Trách nhiệm đạo đức, vì đã bỏ qua sự an toàn của người tiêu dùng.",
+          "Trách nhiệm kinh tế, vì đã không sản xuất ra các sản phẩm có lãi.",
+          "Trách nhiệm pháp lí, vì đã vi phạm một điều luật cụ thể hiện hành.",
+          "Trách nhiệm từ thiện, vì đã không đóng góp cho cộng đồng xã hội."
+        ],
+        ans: 0,
+        exp: "Chưa bị cấm nên chưa vi phạm trực tiếp pháp luật hiện hành, nhưng cố tình gây hại cho sức khỏe khách hàng là vi phạm trách nhiệm đạo đức."
+      },
+      {
+        id: "mcq_22", num: "22", bai: "Bài 6",
+        q: "Do đơn hàng giảm, Công ty H gặp khó khăn tài chính. Ban giám đốc muốn duy trì học bổng hằng năm nhưng dự kiến chậm trả lương và chậm đóng bảo hiểm bắt buộc cho người lao động. Bạn sẽ đề xuất phương án nào?",
+        options: [
+          "Giữ nguyên chương trình học bổng, thỏa thuận chuyển toàn bộ tiền lương thành khoản đóng góp của người lao động.",
+          "Cân đối nguồn lực để thực hiện đầy đủ nghĩa vụ với người lao động, đồng thời điều chỉnh quy mô học bổng theo khả năng.",
+          "Duy trì chương trình học bổng, ưu tiên trả lương cho cán bộ quản lí để bảo đảm hoạt động điều hành.",
+          "Dùng kinh phí đóng bảo hiểm để trao học bổng, sau đó bù lại khi doanh nghiệp có thêm đơn hàng."
+        ],
+        ans: 1,
+        exp: "Trả lương và đóng bảo hiểm bắt buộc là nghĩa vụ pháp lí tối thiểu; học bổng là tự nguyện nên cần điều chỉnh theo khả năng."
+      },
+      {
+        id: "mcq_23", num: "23", bai: "Bài 6",
+        q: "Nhà cung cấp X giá thấp nhất nhưng chưa rõ nguồn gốc và chất lượng; nhà cung cấp Y giá cao hơn nhưng đủ hồ sơ, đạt chất lượng. Trong khi đó quy trình sản xuất của Công ty P còn gây lãng phí. Nên chọn phương án nào?",
+        options: [
+          "Chọn X, dùng phần chi phí tiết kiệm được để tăng đóng góp cho các hoạt động cộng đồng.",
+          "Chọn X, chỉ kiểm tra chất lượng nguyên liệu khi khách hàng phản ánh về sản phẩm.",
+          "Chọn Y, đồng thời cắt giảm các bước kiểm tra thành phẩm để bù chi phí nguyên liệu.",
+          "Chọn Y, đồng thời cải tiến quy trình để giảm lãng phí và nâng cao hiệu quả kinh doanh."
+        ],
+        ans: 3,
+        exp: "Chọn Y đảm bảo chất lượng/an toàn sản phẩm, kết hợp cải tiến quy trình để giảm lãng phí và tối ưu chi phí."
+      },
+      {
+        id: "mcq_24", num: "24", bai: "Bài 4",
+        q: "Mặt trận Tổ quốc Việt Nam tại tỉnh B tích cực hỗ trợ người dân vùng lũ lụt. Doanh nghiệp A ủng hộ tiền vào Quỹ xóa đói giảm nghèo. Hành vi của Mặt trận Tổ quốc và doanh nghiệp A thể hiện điều gì?",
+        options: [
+          "Vai trò quyết định của các tổ chức xã hội thay thế Nhà nước.",
+          "Sự phối hợp của Nhà nước và người dân trong chính sách công.",
+          "Trách nhiệm xã hội của các chủ thể trong hệ thống an sinh.",
+          "Hoạt động bắt buộc theo quy định pháp luật về phòng chống lũ."
+        ],
+        ans: 2,
+        exp: "Mọi tổ chức chính trị – xã hội và doanh nghiệp đều thể hiện trách nhiệm xã hội khi chung tay thực hiện an sinh."
+      },
+      {
+        id: "mcq_25", num: "25", bai: "Bài 1",
+        q: "Quốc gia Z (2021–2025): GDP tăng bình quân 6,5%/năm; công nghiệp và dịch vụ chiếm 88% GDP; HDI tăng từ 0,70 lên 0,76; hộ nghèo giảm còn 1,2%. Kết luận nào đúng?",
+        options: [
+          "Quốc gia Z chỉ đạt tăng trưởng về lượng nhưng chưa có chuyển biến về cơ cấu kinh tế.",
+          "Quốc gia Z đã kết hợp tích cực giữa tăng trưởng kinh tế với chuyển dịch cơ cấu hợp lí và tiến bộ xã hội.",
+          "Tốc độ tăng trưởng kinh tế của quốc gia Z giảm sút do chi quá nhiều cho phát triển con người.",
+          "Quốc gia Z đã xóa bỏ hoàn toàn sự chênh lệch thu nhập giữa các vùng miền trong cả nước."
+        ],
+        ans: 1,
+        exp: "Cả 3 chỉ tiêu của phát triển kinh tế (tăng trưởng, cơ cấu hợp lí, tiến bộ xã hội/HDI) đều cải thiện tích cực."
+      },
+      {
+        id: "mcq_26a", num: "26a", bai: "Bài 4",
+        q: "Tại xã vùng cao P, nhiều hộ đồng bào dân tộc thiểu số thuộc diện hộ nghèo có đất sản xuất nhưng thiếu vốn và kỹ thuật canh tác. Để thoát nghèo bền vững, chính quyền xã P nên làm gì?",
+        options: [
+          "Chỉ cấp phát tiền mặt hằng tháng cho tất cả các hộ nghèo trong suốt 10 năm.",
+          "Phối hợp ngân hàng chính sách cho vay vốn ưu đãi gắn với tập huấn kỹ thuật nông nghiệp và kết nối đầu ra sản phẩm.",
+          "Yêu cầu các hộ nghèo tự chuyển nhượng toàn bộ đất sản xuất để chuyển sang làm lao động tự do.",
+          "Thu hồi kinh phí hỗ trợ sản xuất để chuyển sang tổ chức các lễ hội văn hóa quy mô lớn."
+        ],
+        ans: 1,
+        exp: "Cho vay ưu đãi gắn với tập huấn kỹ thuật và đầu ra giúp hộ nghèo phát triển sinh kế bền vững."
+      },
+      {
+        id: "mcq_26b", num: "26b", bai: "Bài 6",
+        q: "Công ty cơ khí D luôn nộp thuế đầy đủ nhưng thường xuyên yêu cầu công nhân tăng ca vượt quá số giờ quy định của Bộ luật Lao động mà không trả thêm tiền lương làm thêm giờ. Công ty D vi phạm trực tiếp trách nhiệm nào?",
+        options: [
+          "Trách nhiệm nhân văn.",
+          "Trách nhiệm pháp lí.",
+          "Trách nhiệm bảo vệ môi trường.",
+          "Trách nhiệm quảng bá thương hiệu."
+        ],
+        ans: 1,
+        exp: "Vi phạm trực tiếp quy định của Bộ luật Lao động là vi phạm trách nhiệm pháp lí."
+      },
+      {
+        id: "mcq_27", num: "27", bai: "Bài 6",
+        q: "Doanh nghiệp công nghệ M triển khai dự án “SGK cho em”, trao tặng 1000 bộ SGK và lắp đặt internet miễn phí cho các trường vùng biên giới. Hoạt động này kết hợp trách nhiệm nhân văn với chính sách an sinh nào?",
+        options: [
+          "Chính sách bảo hiểm tai nạn lao động, bệnh nghề nghiệp.",
+          "Chính sách bảo đảm dịch vụ xã hội cơ bản về giáo dục và thông tin.",
+          "Chính sách trợ giúp xã hội thường xuyên cho người cao tuổi cô đơn.",
+          "Chính sách trợ cấp thất nghiệp cho lao động khu vực công nghiệp."
+        ],
+        ans: 1,
+        exp: "Sách giáo khoa gắn với giáo dục; internet gắn với thông tin – đều là dịch vụ xã hội cơ bản."
+      },
+      {
+        id: "mcq_28", num: "28", bai: "Bài 4",
+        q: "Nhận được tiền hỗ trợ thiên tai, anh G dùng một phần sửa lại nhà, phần còn lại mua hạt giống tái sản xuất. Việc làm của anh G cho thấy",
+        options: [
+          "người dân chỉ nên trông chờ vào sự hỗ trợ từ phía nhà nước.",
+          "người dân đã sử dụng hiệu quả sự hỗ trợ để ổn định cuộc sống.",
+          "sự hỗ trợ của Nhà nước là không đủ để người dân khắc phục.",
+          "người dân phải tự giải quyết mọi khó khăn mà không cần trợ giúp."
+        ],
+        ans: 1,
+        exp: "Vừa sửa nhà ổn định chỗ ở, vừa mua hạt giống tái sản xuất là sử dụng nguồn hỗ trợ rất hiệu quả."
+      },
+      {
+        id: "mcq_29", num: "29", bai: "Bài 4",
+        q: "Gia đình anh A thuộc diện cận nghèo nhưng chưa được tiếp cận đầy đủ chính sách trợ giúp xã hội vì không biết thủ tục. Điều này cho thấy hạn chế nào?",
+        options: [
+          "Chính sách an sinh xã hội quá rộng nên không thể thực hiện.",
+          "Công tác truyền thông và tiếp cận thông tin cho đối tượng thụ hưởng chưa hiệu quả.",
+          "Gia đình cận nghèo phải tự tìm hiểu, không liên quan đến chính sách.",
+          "Nhà nước ưu tiên nhóm nghèo tuyệt đối hơn nhóm cận nghèo."
+        ],
+        ans: 1,
+        exp: "Người dân không biết thủ tục phản ánh hạn chế trong truyền thông, phổ biến thông tin chính sách."
+      },
+      {
+        id: "mcq_30", num: "30", bai: "Bài 1",
+        isCalc: true,
+        q: "Năm 2025, quốc gia A có: tiêu dùng hộ gia đình (C) = 450 tỉ USD; tổng đầu tư (I) = 200 tỉ USD; chi tiêu Chính phủ (G) = 150 tỉ USD; xuất khẩu (X) = 180 tỉ USD; nhập khẩu (M) = 130 tỉ USD. GDP năm 2025 là bao nhiêu?",
+        options: ["980 tỉ USD.", "950 tỉ USD.", "1.110 tỉ USD.", "850 tỉ USD."],
+        ans: 3,
+        exp: "Áp dụng công thức: GDP = C + I + G + (X - M) = 450 + 200 + 150 + (180 - 130) = 850 tỉ USD."
+      }
+    ];
+
+    const TF_DATA = [
+      {
+        id: "tf_1", num: "1", bai: "Bài 1",
+        passage: "Năm 2025, quốc gia A có GDP thực tăng 7% so với năm trước. Tỉ trọng nông nghiệp giảm, tỉ trọng công nghiệp và dịch vụ tăng; tỉ lệ hộ nghèo giảm và tuổi thọ trung bình tăng. Tuy nhiên, chênh lệch thu nhập giữa các nhóm dân cư có xu hướng gia tăng, một số khu công nghiệp chưa xử lí tốt nước thải. Chính phủ đang xem xét kế hoạch phát triển cho giai đoạn tiếp theo.",
+        items: [
+          { key: "a", text: "Tăng trưởng kinh tế là sự gia tăng về quy mô sản lượng của nền kinh tế trong một thời kì nhất định so với thời kì gốc.", ans: true, exp: "Đúng khái niệm tăng trưởng kinh tế." },
+          { key: "b", text: "Mức tăng GDP thực 7% đủ để khẳng định quốc gia A đã phát triển kinh tế toàn diện.", ans: false, exp: "Vẫn còn chênh lệch thu nhập tăng và ô nhiễm môi trường nên chưa toàn diện." },
+          { key: "c", text: "Tỉ lệ hộ nghèo giảm và tuổi thọ trung bình tăng là những biểu hiện của tiến bộ xã hội trong quá trình phát triển kinh tế.", ans: true, exp: "Hai chỉ tiêu này phản ánh trực tiếp tiến bộ xã hội." },
+          { key: "d", text: "Khi xây dựng kế hoạch phát triển, quốc gia A cần kết hợp duy trì tăng trưởng với giảm bất bình đẳng và khắc phục ô nhiễm môi trường.", ans: true, exp: "Đây là yêu cầu của phát triển bền vững." }
+        ]
+      },
+      {
+        id: "tf_2", num: "2", bai: "Bài 4",
+        passage: "Giai đoạn 2021–2025, Nhà nước đã chi khoảng 1,1 triệu tỷ đồng cho an sinh xã hội (17% tổng chi ngân sách), hỗ trợ gần 700 nghìn tấn gạo và mở rộng trợ giúp thường xuyên cho trên 3,5 triệu người có công, người yếu thế. Chương trình xóa nhà tạm, nhà dột nát hỗ trợ 334.234 căn nhà. Tỷ lệ hộ nghèo đa chiều giảm từ 4,4% (2021) xuống khoảng 1,3% (2025).",
+        items: [
+          { key: "a", text: "Việc hỗ trợ lương thực kết hợp cải thiện nhà ở thể hiện vai trò của an sinh xã hội trong giảm bớt khó khăn trước mắt và tạo điều kiện ổn định lâu dài.", ans: true, exp: "Đúng cả hai mục tiêu trước mắt và lâu dài." },
+          { key: "b", text: "Tỷ lệ hộ nghèo đa chiều giảm từ 4,4% xuống 1,3% chứng tỏ an sinh xã hội đã bảo đảm công bằng và thu hẹp chênh lệch mức sống.", ans: false, exp: "Chưa đủ cơ sở để khẳng định đã bảo đảm công bằng tuyệt đối và xóa hết chênh lệch." },
+          { key: "c", text: "Việc hỗ trợ xây mới và sửa chữa 334.234 căn nhà góp phần cải thiện điều kiện nhà ở, tạo nền tảng để người dân ổn định cuộc sống.", ans: true, exp: "An cư là nền tảng quan trọng để ổn định đời sống." },
+          { key: "d", text: "Để tiếp tục giảm nghèo, địa phương nên lấy hỗ trợ tiền và lương thực làm giải pháp lâu dài thay cho hỗ trợ học nghề, tạo việc làm đối với hộ nghèo còn khả năng lao động.", ans: false, exp: "Hộ còn khả năng lao động phải ưu tiên học nghề, tạo việc làm làm giải pháp lâu dài." }
+        ]
+      },
+      {
+        id: "tf_3", num: "3", bai: "Bài 4",
+        passage: "Huyện X tổ chức đào tạo nghề gắn với nhu cầu tuyển dụng; hỗ trợ hộ nghèo vay vốn phát triển sản xuất; trợ giúp xã hội thường xuyên cho người có hoàn cảnh đặc biệt khó khăn đủ điều kiện; đầu tư công trình nước sạch và y tế thiết yếu. Một số ý kiến đề nghị chuyển kinh phí đào tạo nghề sang cấp tiền hằng tháng cho tất cả hộ nghèo còn khả năng lao động.",
+        items: [
+          { key: "a", text: "Chính sách an sinh xã hội góp phần phòng ngừa, hạn chế và khắc phục rủi ro, giúp người dân ổn định cuộc sống.", ans: true, exp: "Đúng vai trò cốt lõi của an sinh xã hội." },
+          { key: "b", text: "Việc hỗ trợ hộ nghèo vay vốn phát triển sản xuất thuộc chính sách trợ giúp xã hội vì người nhận hỗ trợ là hộ nghèo.", ans: false, exp: "Vay vốn sản xuất thuộc chính sách hỗ trợ việc làm, thu nhập và giảm nghèo." },
+          { key: "c", text: "Đầu tư công trình nước sạch và hỗ trợ tiếp cận dịch vụ y tế thiết yếu thể hiện chính sách bảo đảm các dịch vụ xã hội cơ bản.", ans: true, exp: "Nước sạch và y tế đều thuộc nhóm dịch vụ xã hội cơ bản." },
+          { key: "d", text: "Để giảm nghèo bền vững, huyện X nên tiếp tục hỗ trợ đào tạo nghề, tạo việc làm phù hợp với người còn khả năng lao động, kết hợp trợ giúp khi cần thiết.", ans: true, exp: "Đúng hướng giảm nghèo bền vững, tránh ỷ lại." }
+        ]
+      },
+      {
+        id: "tf_4", num: "4", bai: "Bài 6",
+        passage: "Công ty M sản xuất thực phẩm, nộp thuế đầy đủ và thường xuyên hỗ trợ bữa ăn cho người khó khăn. Khi phát hiện một lô hàng đã phân phối không bảo đảm an toàn, trưởng bộ phận kinh doanh đề nghị chỉ ngừng bán số hàng còn trong kho để khỏi giảm lợi nhuận. Một thành viên ban giám đốc đề nghị thông tin khách hàng, thu hồi lô hàng và khắc phục nguyên nhân.",
+        items: [
+          { key: "a", text: "Trách nhiệm xã hội của doanh nghiệp bao gồm cả trách nhiệm bắt buộc và trách nhiệm tự nguyện.", ans: true, exp: "Bắt buộc (kinh tế, pháp lí) và tự nguyện (đạo đức, nhân văn)." },
+          { key: "b", text: "Việc Công ty M hỗ trợ bữa ăn cho người có hoàn cảnh khó khăn thể hiện trách nhiệm nhân văn.", ans: true, exp: "Thiện nguyện, sẻ chia với cộng đồng là trách nhiệm nhân văn." },
+          { key: "c", text: "Do đã nộp thuế đầy đủ và hỗ trợ cộng đồng, Công ty M có thể chỉ ngừng bán hàng trong kho mà không cần xử lí số hàng không an toàn đã phân phối.", ans: false, exp: "Không thể dùng nộp thuế hay từ thiện để bỏ qua an toàn thực phẩm." },
+          { key: "d", text: "Công ty M nên lựa chọn phương án thu hồi lô hàng, bảo vệ người tiêu dùng và khắc phục sai sót dù phải chịu chi phí trước mắt.", ans: true, exp: "Đây là cách xử lí đúng pháp lí, đạo đức và giữ uy tín lâu dài." }
+        ]
+      },
+      {
+        id: "tf_5", num: "5", bai: "Bài 6",
+        passage: "Công ty H gặp khó khăn do đơn hàng giảm nhưng vẫn dự kiến trao học bổng với quy mô như năm trước. Một cán bộ đề xuất chậm trả lương và chậm đóng bảo hiểm bắt buộc cho người lao động để lấy kinh phí. Phương án khác là điều chỉnh quy mô học bổng, tiết kiệm chi phí quản lí và cân đối nguồn lực để thực hiện đầy đủ nghĩa vụ với người lao động.",
+        items: [
+          { key: "a", text: "Tuân thủ các quy định của pháp luật có liên quan đến hoạt động doanh nghiệp là biểu hiện của trách nhiệm pháp lí.", ans: true, exp: "Đúng khái niệm trách nhiệm pháp lí." },
+          { key: "b", text: "Chương trình trao học bổng hỗ trợ học sinh có hoàn cảnh khó khăn thể hiện trách nhiệm kinh tế của Công ty H.", ans: false, exp: "Trao học bổng là trách nhiệm nhân văn, không phải kinh tế." },
+          { key: "c", text: "Vì học bổng phục vụ lợi ích cộng đồng, Công ty H có thể lấy hoạt động này để thay thế nghĩa vụ đóng bảo hiểm bắt buộc cho người lao động.", ans: false, exp: "Hoạt động tự nguyện không được thay thế nghĩa vụ pháp lí bắt buộc." },
+          { key: "d", text: "Công ty H nên điều chỉnh quy mô học bổng theo khả năng tài chính, đồng thời bảo đảm thực hiện các nghĩa vụ đối với người lao động.", ans: true, exp: "Hài hòa và đúng thứ tự ưu tiên trách nhiệm." }
+        ]
+      },
+      {
+        id: "tf_6", num: "6", bai: "Bài 4",
+        passage: "Năm 2023, tỉnh M giải quyết việc làm mới cho hơn 8.000 lao động; trong 5 năm tạo việc làm cho 41.394 lao động (103% kế hoạch). Đa số hộ nghèo chủ động học tập kinh nghiệm sản xuất, tự tạo việc làm để thoát nghèo. Số hộ nghèo giảm từ 38.085 hộ (28,4%) xuống còn 18.048 hộ, góp phần tăng trưởng kinh tế vững chắc.",
+        items: [
+          { key: "a", text: "Chính sách an sinh xã hội của tỉnh M tập trung vào vấn đề giải quyết việc làm và bảo hiểm là phù hợp.", ans: false, exp: "Thông tin chỉ nói về giải quyết việc làm và giảm nghèo, không đề cập bảo hiểm." },
+          { key: "b", text: "Nhờ sự hỗ trợ của tỉnh mà hộ nghèo ở tỉnh M chủ động tự tạo việc làm là thể hiện trách nhiệm của công dân trong thực hiện chính sách an sinh xã hội.", ans: true, exp: "Người dân chủ động vươn lên là thực hiện tốt trách nhiệm công dân." },
+          { key: "c", text: "Người dân tỉnh M không có nghĩa vụ phải thực hiện các chính sách an sinh xã hội của tỉnh triển khai vì họ đã tự tạo được việc làm cho bản thân.", ans: false, exp: "Mọi công dân đều có trách nhiệm tham gia, thực hiện chính sách an sinh." },
+          { key: "d", text: "Giải pháp mà tỉnh M đang thực hiện là phù hợp với những nội dung cơ bản về phát triển bền vững.", ans: true, exp: "Gắn kết tăng trưởng kinh tế với giảm nghèo và nâng cao đời sống." }
+        ]
+      },
+      {
+        id: "tf_7", num: "7", bai: "Bài 1",
+        passage: "Chiến lược tăng trưởng xanh quốc gia giai đoạn 2021–2030 xác định: thúc đẩy cơ cấu lại nền kinh tế gắn với đổi mới mô hình tăng trưởng, nhằm đạt thịnh vượng kinh tế, bền vững môi trường và công bằng xã hội; hướng tới nền kinh tế xanh, trung hòa các-bon. Mỗi người dân, doanh nghiệp và địa phương đều có vai trò chủ động.",
+        items: [
+          { key: "a", text: "Tăng trưởng xanh hướng tới sự hài hòa giữa thịnh vượng kinh tế, bền vững môi trường và công bằng xã hội.", ans: true, exp: "Đúng 3 trụ cột trong Chiến lược tăng trưởng xanh." },
+          { key: "b", text: "Đổi mới mô hình tăng trưởng theo hướng kinh tế xanh sẽ làm triệt tiêu động lực phát triển của các doanh nghiệp.", ans: false, exp: "Kinh tế xanh mở ra cơ hội đổi mới và nâng cao năng lực cạnh tranh." },
+          { key: "c", text: "Thực hành tiết kiệm năng lượng, phân loại rác tại nguồn và ưu tiên dùng sản phẩm thân thiện môi trường là trách nhiệm của công dân.", ans: true, exp: "Đúng trách nhiệm công dân với phát triển bền vững." },
+          { key: "d", text: "Chỉ những quốc gia có thu nhập cao mới cần thực hiện tăng trưởng xanh, còn các nước đang phát triển chỉ cần ưu tiên tăng GDP.", ans: false, exp: "Mọi quốc gia đều cần tăng trưởng xanh để phát triển bền vững." }
+        ]
+      },
+      {
+        id: "tf_8", num: "8", bai: "Bài 1",
+        passage: "Cương lĩnh 1991 và Cương lĩnh bổ sung 2011 khẳng định: 'Kết hợp chặt chẽ, hợp lý phát triển kinh tế với phát triển văn hóa, xã hội, thực hiện tiến bộ và công bằng xã hội ngay trong từng bước và từng chính sách'... lấy phát triển kinh tế là điều kiện, coi tiến bộ và công bằng xã hội là mục tiêu hướng tới.",
+        items: [
+          { key: "a", text: "Đảng và Nhà nước Việt Nam xác định giữa tăng trưởng và phát triển kinh tế với thực hiện tiến bộ và công bằng xã hội có quan hệ chặt chẽ với nhau.", ans: true, exp: "Quan điểm nhất quán được nêu rõ trong trích dẫn." },
+          { key: "b", text: "Phát triển kinh tế trên nguyên tắc tiến bộ và công bằng sẽ tạo động lực kinh tế tăng trưởng nhanh, hiệu quả cao và bền vững.", ans: true, exp: "Tiến bộ và công bằng tạo ổn định xã hội và nâng chất lượng nhân lực." },
+          { key: "c", text: "Phát triển kinh tế nhanh và bền vững là cơ sở để giải quyết tốt các vấn đề xây dựng quốc phòng, an ninh vững mạnh, thực hiện mục tiêu vì con người.", ans: true, exp: "Kinh tế là nền tảng cho xã hội và quốc phòng – an ninh." },
+          { key: "d", text: "Việt Nam có thể bảo vệ toàn vẹn chủ quyền, lãnh thổ và tăng trưởng kinh tế nhanh không cần gắn với phát triển bền vững.", ans: false, exp: "Tăng trưởng luôn phải gắn với phát triển bền vững." }
+        ]
+      },
+      {
+        id: "tf_9", num: "9", bai: "Bài 6",
+        passage: "Công ty P dự định giảm chi phí sản xuất. Nhà cung cấp X chào giá thấp nhưng thiếu hồ sơ nguồn gốc, chất lượng; Y giá cao hơn nhưng đạt yêu cầu. Thấy quy trình còn lãng phí, Ban giám đốc chọn Y, cải tiến quy trình và đào tạo người lao động để giảm hao hụt, duy trì việc làm và bảo đảm chất lượng sản phẩm.",
+        items: [
+          { key: "a", text: "Bảo đảm kinh doanh hiệu quả, việc làm và thu nhập cho người lao động là những biểu hiện của trách nhiệm kinh tế.", ans: true, exp: "Đúng nội dung trách nhiệm kinh tế." },
+          { key: "b", text: "Việc cải tiến quy trình của Công ty P vừa có thể nâng cao hiệu quả kinh doanh, vừa góp phần thực hiện trách nhiệm đối với xã hội.", ans: true, exp: "Giảm hao hụt nguyên liệu vừa tiết kiệm chi phí vừa bảo vệ tài nguyên." },
+          { key: "c", text: "Nếu lựa chọn X, Công ty P có thể dùng một phần tiền tiết kiệm được để làm từ thiện nhằm thay thế việc bảo đảm chất lượng sản phẩm.", ans: false, exp: "Từ thiện không thể bù đắp hay thay thế trách nhiệm đảm bảo chất lượng." },
+          { key: "d", text: "Khi đánh giá phương án giảm chi phí, Công ty P cần xem xét đồng thời hiệu quả kinh doanh, chất lượng sản phẩm và quyền lợi các bên liên quan.", ans: true, exp: "Cân bằng toàn diện giữa lợi ích doanh nghiệp và xã hội." }
+        ]
+      },
+      {
+        id: "tf_10", num: "10", bai: "Bài 4",
+        passage: "Năm 2022, do hậu quả của thiên tai, gây thiệt hại nghiêm trọng về người và tài sản, chính quyền địa phương T đã bố trí ổn định dân cư cho 823 hộ (theo các hình thức bố trí dân cư: xen ghép có 213 hộ, tập trung có 610 hộ dân).",
+        items: [
+          { key: "a", text: "Chính quyền địa phương T đã đảm bảo mục tiêu của chính sách an sinh xã hội, giúp người dân sớm ổn định cuộc sống sau rủi ro thiên tai.", ans: true, exp: "Bố trí lại nơi ở an toàn giúp người dân ổn định sau thiên tai." },
+          { key: "b", text: "Chính quyền địa phương T đã hỗ trợ người dân tiếp cận các dịch vụ xã hội cơ bản.", ans: false, exp: "Đoạn tin chỉ nêu bố trí ổn định dân cư, chưa nhắc đến y tế, giáo dục, nước sạch..." },
+          { key: "c", text: "Chính quyền địa phương T đã hỗ trợ người dân bảo đảm thu nhập tối thiểu.", ans: false, exp: "Không có dữ kiện về hỗ trợ thu nhập tối thiểu." },
+          { key: "d", text: "Chính quyền địa phương T đảm bảo thực hiện chính sách trợ giúp xã hội của Nhà nước.", ans: true, exp: "Khắc phục hậu quả thiên tai, bố trí dân cư thuộc trợ giúp xã hội." }
+        ]
+      }
+    ];
+
+    const ESSAY_DATA = [
+      {
+        id: "es_1", num: "1", bai: "Bài 4",
+        title: "Hỗ trợ gia đình anh H sau lũ",
+        prompt: "Sau lũ, gia đình anh H hư hỏng nhà ở, thiếu lương thực và mất công cụ sản xuất. Hai vợ chồng còn sức khỏe, có khả năng lao động nhưng thiếu vốn. Có ý kiến chỉ cần cấp tiền, gạo hằng tháng lâu dài.\na) Em có chọn đề xuất trên làm giải pháp lâu dài không? Vì sao?\nb) Đề xuất 1 biện pháp trước mắt và 1 biện pháp lâu dài kèm chính sách an sinh tương ứng.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">a)</strong> <span class="kw">Không lựa chọn</span> cấp tiền, gạo làm giải pháp lâu dài duy nhất, vì gia đình <span class="kw">còn khả năng lao động</span> nên cần được hỗ trợ khôi phục sinh kế để tự tạo thu nhập ổn định.</p>
+            <p><strong class="text-indigo-300">b) Trước mắt:</strong> Hỗ trợ lương thực, chỗ ở tạm thời → <span class="kw">Chính sách trợ giúp xã hội đột xuất</span>.</p>
+            <p><strong class="text-indigo-300">Lâu dài:</strong> Hỗ trợ vay vốn ưu đãi, công cụ sản xuất hoặc kết nối việc làm → <span class="kw">Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo</span>.</p>
+          </div>`
+      },
+      {
+        id: "es_2", num: "2", bai: "Bài 1",
+        title: "Chất lượng phát triển quốc gia K",
+        prompt: "Quốc gia K tăng trưởng GDP trên 7,5%/năm nhờ dệt nhuộm và khai khoáng, nhưng nghèo đa chiều nông thôn giảm chậm, hệ số Gini tăng từ 0,35 lên 0,46 và nhiều dòng sông ô nhiễm nặng.\na) Đánh giá và giải thích chất lượng phát triển kinh tế.\nb) Đề xuất 2 giải pháp hướng tới phát triển bền vững.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">a) Đánh giá:</strong> Đạt tốc độ <span class="kw">tăng trưởng cao</span> (GDP > 7,5%/năm) nhưng <span class="kw">chưa phát triển toàn diện và bền vững</span> vì chưa gắn kết hài hòa với tiến bộ, công bằng xã hội (nghèo giảm chậm, bất bình đẳng tăng) và bảo vệ môi trường (ô nhiễm nguồn nước).</p>
+            <p><strong class="text-indigo-300">b) Giải pháp 1:</strong> Điều tiết phân phối lại thu nhập qua <span class="kw">thuế và ngân sách</span>; tăng đầu tư hạ tầng, y tế, giáo dục, sinh kế vùng nông thôn.</p>
+            <p><strong class="text-indigo-300">Giải pháp 2:</strong> Chuyển dịch cơ cấu sang <span class="kw">công nghệ sạch</span>, giá trị gia tăng cao; bắt buộc xử lí nước thải đạt chuẩn và xử phạt nghiêm vi phạm môi trường.</p>
+          </div>`
+      },
+      {
+        id: "es_3", num: "3", bai: "Bài 4",
+        title: "Phân loại đối tượng xã miền núi T",
+        prompt: "Hạn hán kéo dài làm 120 hộ mất trắng vụ mùa. Trong đó 15 hộ là người cao tuổi neo đơn, người khuyết tật không có khả năng lao động; 105 hộ còn lại khỏe mạnh nhưng thiếu vốn và giống chịu hạn.\na) Phân loại 2 nhóm đối tượng và xác định chính sách phù hợp.\nb) Giải thích vì sao hỗ trợ sinh kế cho 105 hộ bền vững hơn trợ cấp tiền mặt.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">a) Nhóm 1:</strong> 120 hộ mất mùa trước mắt + 15 hộ yếu thế → <span class="kw">Chính sách trợ giúp xã hội</span> (đột xuất lương thực cho 120 hộ; thường xuyên hằng tháng cho 15 hộ không có khả năng lao động).</p>
+            <p><strong class="text-indigo-300">Nhóm 2:</strong> 105 hộ còn lao động → <span class="kw">Chính sách hỗ trợ việc làm, thu nhập và giảm nghèo</span> (vay vốn ưu đãi, giống chịu hạn, tập huấn kỹ thuật).</p>
+            <p><strong class="text-indigo-300">b) Vì sao bền vững hơn:</strong> Giúp người dân <span class="kw">chủ động tạo thu nhập ổn định</span> lâu dài; tránh tâm lí <span class="kw">trông chờ, ỷ lại</span>; giúp quay vòng và sử dụng hiệu quả ngân sách an sinh.</p>
+          </div>`
+      },
+      {
+        id: "es_4", num: "4", bai: "Bài 1",
+        title: "Tăng trưởng gắn với tiến bộ & công bằng",
+        prompt: "Trình bày khái niệm tăng trưởng kinh tế và giải thích vì sao tăng trưởng kinh tế phải gắn liền với tiến bộ và công bằng xã hội.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">Khái niệm:</strong> Tăng trưởng kinh tế là <span class="kw">sự tăng lên về quy mô sản lượng</span> của nền kinh tế trong một thời kì nhất định (so với thời kì gốc cần so sánh).</p>
+            <p><strong class="text-indigo-300">Lí do phải gắn liền:</strong> Mục tiêu cuối cùng là <span class="kw">phục vụ con người</span>; thực hiện tiến bộ và công bằng xã hội giúp nâng cao <span class="kw">chất lượng nguồn nhân lực</span>, tạo sự đồng thuận và ổn định xã hội → tạo động lực thúc đẩy kinh tế tăng trưởng bền vững.</p>
+          </div>`
+      },
+      {
+        id: "es_5", num: "5", bai: "Bài 6",
+        title: "Xử lí lô thực phẩm không an toàn (Cty M)",
+        prompt: "Công ty M hay làm từ thiện nhưng phát hiện lô thực phẩm đã phân phối không bảo đảm an toàn. Trưởng phòng kinh doanh đề nghị chỉ ngừng bán hàng trong kho và tăng từ thiện để giữ hình ảnh.\na) Nếu là người điều hành, em có chấp nhận không? Vì sao?\nb) Đề xuất 2 việc công ty cần làm.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">a)</strong> <span class="kw">Không chấp nhận</span>. Làm từ thiện <span class="kw">không thể thay thế</span> trách nhiệm bảo đảm an toàn sản phẩm. Chỉ ngừng bán trong kho chưa ngăn được rủi ro từ số hàng đã phân phối ra thị trường.</p>
+            <p><strong class="text-indigo-300">b) Hai việc cần làm:</strong> (1) Công khai thông báo và <span class="kw">tổ chức thu hồi</span> lô hàng không an toàn; (2) Kiểm tra, <span class="kw">khắc phục nguyên nhân</span> để bảo đảm an toàn trước khi tiếp tục cung ứng.</p>
+          </div>`
+      },
+      {
+        id: "es_6", num: "6", bai: "Bài 6",
+        title: "Trốn đóng BHXH & xả thải (Cty H)",
+        prompt: "Công ty H thu mua nông sản cho 2.000 hộ dân nhưng kí hợp đồng thời vụ dưới 1 tháng để trốn đóng BHXH/BHYT cho 300 công nhân và xả bã thải chưa xử lí. Giám đốc nói đang giúp giảm nghèo nên cần bỏ qua.\na) Chỉ ra sai phạm và phản bác lập luận.\nb) Đề xuất giải pháp đồng bộ hài hòa lợi ích.",
+        answerHtml: `
+          <div class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p><strong class="text-indigo-300">a) Sai phạm & phản bác:</strong> Vi phạm nghiêm trọng <span class="kw">trách nhiệm pháp lí và đạo đức</span> (lách luật trốn đóng BHXH/BHYT bắt buộc, xả thải gây ô nhiễm). Đóng góp kinh tế địa phương <span class="kw">không thể biện minh</span> hay đánh đổi lấy quyền lợi hợp pháp của người lao động và môi trường.</p>
+            <p><strong class="text-indigo-300">b) Giải pháp đồng bộ:</strong> Xử phạt hành chính, buộc <span class="kw">truy nộp BHXH/BHYT</span>, kí hợp đồng đúng quy định và cải tạo hệ thống xử lí thải trong thời hạn ấn định (giữ hoạt động thu mua nếu cam kết khắc phục). Đồng thời hỗ trợ tiếp cận công nghệ xanh <span class="kw">tái chế bã thải thành phân hữu cơ</span> cho 2.000 hộ dân dưới sự giám sát của công đoàn và chính quyền.</p>
+          </div>`
+      }
+    ];
+
+    // =========================================================
+    // 2. TRẠNG THÁI & LƯU TRỮ (LOCALSTORAGE)
+    // =========================================================
+    const STORAGE_KEY = "gdktpl12_hki_progress_v2";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) throw new Error("empty");
+        return JSON.parse(raw);
+      } catch {
+        return {
+          mcqMastered: [],
+          mcqWrong: [],
+          mcqHighScore: 0,
+          tfBestScores: {}, // { tf_1: 1.0, ... }
+          tfWrong: [],
+          essayMastered: [],
+          soundOn: true,
+          theme: "light"
+        };
+      }
+    }
+
+    let progress = loadProgress();
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    // Active game session state
+    let state = {
+      mode: "home",
+      mcqList: [],
+      mcqIdx: 0,
+      mcqScore: 0,
+      mcqStreak: 0,
+      mcqMaxStreak: 0,
+      mcqHearts: 5,
+      mcqUseTimer: true,
+      mcqTimerVal: 20,
+      mcqTimerId: null,
+      mcqAnswered: false,
+      mcqCorrectCount: 0,
+      mcqFilterBai: "ALL",
+      mcqOnlyWrong: false,
+
+      tfList: [],
+      tfIdx: 0,
+      tfSubIdx: 0,
+      tfChoices: [],
+      tfTotalScore: 0,
+      tfQuestionDone: false,
+      tfOnlyWrong: false,
+
+      essayIdx: 0,
+      essayFlipped: false,
+
+      practiceTab: "mcq", // "mcq" | "tf" | "essay"
+      practiceFilterBai: "ALL",
+      practiceMcqIdx: 0,
+      practiceMcqAnswered: false,
+      practiceMcqChosen: -1,
+      practiceTfIdx: 0,
+      practiceTfChoices: [null, null, null, null],
+      practiceTfChecked: false
+    };
+
+    // =========================================================
+    // 3. ÂM THANH NHẸ BẰNG WEB AUDIO API
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!progress.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (type === "good") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch {
+        // Bỏ qua lỗi âm thanh trên trình duyệt hạn chế autoplay
+      }
+    }
+
+    function toggleSound() {
+      progress.soundOn = !progress.soundOn;
+      saveProgress();
+      updateSoundIcon();
+      if (progress.soundOn) playTone("click");
+    }
+
+    function updateSoundIcon() {
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !progress.soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", progress.soundOn);
+    }
+
+    function applyTheme() {
+      const isLight = progress.theme === "light";
+      document.documentElement.classList.toggle("light", isLight);
+      const sun = document.getElementById("icon-theme-sun");
+      const moon = document.getElementById("icon-theme-moon");
+      if (sun && moon) {
+        sun.classList.toggle("hidden", isLight);
+        moon.classList.toggle("hidden", !isLight);
+      }
+    }
+
+    function toggleTheme() {
+      progress.theme = progress.theme === "light" ? "dark" : "light";
+      saveProgress();
+      applyTheme();
+      playTone("click");
+    }
+
+    function getTopicStats(bai) {
+      const mcqPool = MCQ_DATA.filter(x => x.bai === bai);
+      const mcqDone = mcqPool.filter(x => progress.mcqMastered.includes(x.id)).length;
+      const tfPool = TF_DATA.filter(x => x.bai === bai);
+      const tfDone = tfPool.filter(x => progress.tfBestScores[x.id] === 1).length;
+      const esPool = ESSAY_DATA.filter(x => x.bai === bai);
+      const esDone = esPool.filter(x => progress.essayMastered.includes(x.id)).length;
+      const total = mcqPool.length + tfPool.length + esPool.length;
+      const done = mcqDone + tfDone + esDone;
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    // =========================================================
+    // 4. TIỆN ÍCH CHUNG
+    // =========================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function stopTimer() {
+      if (state.mcqTimerId) {
+        clearInterval(state.mcqTimerId);
+        state.mcqTimerId = null;
+      }
+    }
+
+    function getBaiBadgeClass(bai) {
+      if (bai === "Bài 1") return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+      if (bai === "Bài 4") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+    }
+
+    function calcTfPoint(correctCount) {
+      if (correctCount === 4) return 1.0;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 1) return 0.1;
+      return 0;
+    }
+
+    function setView(html) {
+      const container = document.getElementById("app-view");
+      container.classList.remove("fade-in");
+      void container.offsetWidth;
+      container.innerHTML = html;
+      container.classList.add("fade-in");
+    }
+
+    // =========================================================
+    // 5. TRANG CHỦ
+    // =========================================================
+    function showHome() {
+      stopTimer();
+      state.mode = "home";
+      updateSoundIcon();
+      applyTheme();
+
+      const totalMcq = MCQ_DATA.length;
+      const doneMcq = progress.mcqMastered.length;
+      const tfPerfect = Object.values(progress.tfBestScores).filter(s => s === 1).length;
+      const doneEssay = progress.essayMastered.length;
+      const wrongTotal = progress.mcqWrong.length + progress.tfWrong.length;
+
+      const overallPct = Math.round(((doneMcq + tfPerfect + doneEssay) / (totalMcq + TF_DATA.length + ESSAY_DATA.length)) * 100);
+      const topicMeta = [
+        { bai: "Bài 1", title: "Tăng trưởng & PTKT", color: "bg-cyan-500", tint: "from-cyan-500/15 to-sky-400/5", icon: `<circle cx="95" cy="95" r="42" fill="#06b6d4"/><path d="M55 115 L82 88 L102 104 L132 68" stroke="#0891b2" stroke-width="10" fill="none" stroke-linecap="round"/>` },
+        { bai: "Bài 4", title: "An sinh xã hội", color: "bg-emerald-500", tint: "from-emerald-500/15 to-teal-400/5", icon: `<path d="M90 35 L135 55 V95 C135 125 90 148 90 148 C90 148 45 125 45 95 V55 Z" fill="#10b981"/>` },
+        { bai: "Bài 6", title: "Trách nhiệm XH DN", color: "bg-amber-500", tint: "from-amber-500/15 to-orange-400/5", icon: `<rect x="42" y="55" width="90" height="80" rx="18" fill="#f59e0b"/><circle cx="87" cy="95" r="18" fill="#fef3c7"/>` }
+      ];
+
+      setView(`
+        <!-- Hero Progress Card -->
+        <section class="glass-card mode-card rounded-3xl p-5 sm:p-6 mb-5">
+          <div class="card-bg-art">
+            <div class="card-bg-tint bg-gradient-to-br from-violet-500/15 via-transparent to-cyan-400/15"></div>
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <circle cx="110" cy="50" r="46" fill="#8b5cf6" />
+              <circle cx="75" cy="115" r="38" fill="#06b6d4" />
+            </svg>
+          </div>
+          <div class="card-content">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 mb-2">
+                Học & chơi • Giới hạn Bài 1, 4, 6
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Sẵn sàng cày đề cương chưa bồ?</h2>
+              <p class="text-sm text-slate-400 mt-1">Kéo xuống!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode Selector Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <!-- Mode 1: MCQ -->
+          <button onclick="showMcqSetup()" class="glass-card mode-card rounded-2xl p-5 text-left hover:border-indigo-400/60 hover:-translate-y-0.5 transition-all group">
+            <div class="card-bg-art">
+              <div class="card-bg-tint bg-gradient-to-br from-indigo-500/18 via-violet-500/8 to-transparent"></div>
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="95" cy="95" r="52" fill="#6366f1" />
+                <path d="M98 22 L52 92 H86 L74 142 L124 72 H88 Z" fill="#a78bfa" />
+              </svg>
+            </div>
+            <div class="card-content">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center border border-indigo-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">${doneMcq}/${totalMcq}</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Speedrun Trắc Nghiệm</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Trộn câu, combo nhân điểm, 5 tim & đồng hồ đếm ngược tùy chọn.</p>
+            </div>
+          </button>
+
+          <!-- Mode 2: True / False -->
+          <button onclick="startTf(false)" class="glass-card mode-card rounded-2xl p-5 text-left hover:border-emerald-400/60 hover:-translate-y-0.5 transition-all group">
+            <div class="card-bg-art">
+              <div class="card-bg-tint bg-gradient-to-br from-emerald-500/18 via-teal-400/8 to-transparent"></div>
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="90" cy="88" r="54" fill="#10b981" />
+                <path d="M58 90 L80 112 L120 66" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="card-content">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center border border-emerald-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">${tfPerfect}/${TF_DATA.length} trọn điểm</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">Thẩm định Đúng – Sai</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Cố định ngữ liệu, bấm từng thẻ a-b-c-d theo thang điểm THPT 2025+.</p>
+            </div>
+          </button>
+
+          <!-- Mode 3: Essay Flashcards -->
+          <button onclick="startEssay()" class="glass-card mode-card rounded-2xl p-5 text-left hover:border-amber-400/60 hover:-translate-y-0.5 transition-all group">
+            <div class="card-bg-art">
+              <div class="card-bg-tint bg-gradient-to-br from-amber-500/18 via-orange-400/8 to-transparent"></div>
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <rect x="42" y="34" width="76" height="92" rx="16" fill="#f59e0b" />
+                <rect x="64" y="54" width="72" height="84" rx="16" fill="#fb923c" />
+              </svg>
+            </div>
+            <div class="card-content">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center border border-amber-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">${doneEssay}/${ESSAY_DATA.length} đã nắm</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-300 transition-colors">Thẻ lật Tự luận</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Có ô nháp ngắn, lật mặt sau tô sáng sẵn các từ khóa ăn điểm.</p>
+            </div>
+          </button>
+
+          <!-- Mode 4: Wrong Answers Notebook -->
+          <button onclick="showWrongHub()" class="glass-card mode-card rounded-2xl p-5 text-left hover:border-rose-400/60 hover:-translate-y-0.5 transition-all group">
+            <div class="card-bg-art">
+              <div class="card-bg-tint bg-gradient-to-br from-rose-500/18 via-pink-400/8 to-transparent"></div>
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <path d="M88 26 L142 128 H34 Z" fill="#f43f5e" />
+                <circle cx="88" cy="108" r="8" fill="#ffffff" />
+              </svg>
+            </div>
+            <div class="card-content">
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center border border-rose-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${wrongTotal > 0 ? "bg-rose-500/20 text-rose-300" : "bg-slate-800 text-slate-400"}">${wrongTotal} câu</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-rose-300 transition-colors">Sổ tay câu sai</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${wrongTotal > 0 ? "Cày lại đúng những câu bạn vừa làm sai để nhớ chắc." : "Hiện chưa có câu sai nào. Quá đỉnh!"}</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mode 5: Free Practice / Question Picker -->
+        <button onclick="showPracticeBrowser()" class="w-full glass-card mode-card rounded-2xl p-4 sm:p-5 mb-5 text-left hover:border-cyan-400/60 hover:-translate-y-0.5 transition-all group">
+          <div class="card-bg-art">
+            <div class="card-bg-tint bg-gradient-to-r from-cyan-500/18 via-sky-400/8 to-indigo-400/12"></div>
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <rect x="30" y="34" width="44" height="44" rx="12" fill="#06b6d4" />
+              <rect x="86" y="34" width="44" height="44" rx="12" fill="#6366f1" />
+              <rect x="30" y="90" width="44" height="44" rx="12" fill="#38bdf8" />
+              <rect x="86" y="90" width="44" height="44" rx="12" fill="#0ea5e9" />
+            </svg>
+          </div>
+          <div class="card-content flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center border border-cyan-500/30 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">Chế độ Ôn tập (Chọn câu)</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Tự chọn bất kỳ câu nào • Không tính giờ • Không trừ tim • Xem giải thích ngay</p>
+            </div>
+          </div>
+          <span class="hidden sm:inline-flex text-xs font-semibold px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">
+            Mở danh sách →
+          </span>
+          </div>
+        </button>
+
+        <!-- Quick Topic Filter Tip -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+          <span class="px-2.5 py-1 rounded-full border ${getBaiBadgeClass('Bài 1')}">Bài 1: Tăng trưởng & Phát triển KT</span>
+          <span class="px-2.5 py-1 rounded-full border ${getBaiBadgeClass('Bài 4')}">Bài 4: An sinh xã hội</span>
+          <span class="px-2.5 py-1 rounded-full border ${getBaiBadgeClass('Bài 6')}">Bài 6: Trách nhiệm xã hội DN</span>
+        </div>
+      `);
+    }
+
+    // =========================================================
+    // 6. CHẾ ĐỘ 1: SPEEDRUN TRẮC NGHIỆM
+    // =========================================================
+    function showMcqSetup() {
+      stopTimer();
+      setView(`
+        <section class="glass-card rounded-3xl p-6 max-w-xl mx-auto">
+          <button onclick="showHome()" class="text-xs text-slate-400 hover:text-white mb-4 inline-flex items-center gap-1">
+            ← Về trang chủ
+          </button>
+          <h2 class="text-xl font-extrabold text-white mb-1">Cài đặt Speedrun Trắc Nghiệm</h2>
+          <p class="text-sm text-slate-400 mb-6">Chọn phạm vi bài học và bật/tắt đồng hồ đếm ngược 20 giây.</p>
+
+          <div class="space-y-4 mb-6">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Phạm vi bài</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${["ALL", "Bài 1", "Bài 4", "Bài 6"].map(b => `
+                  <button onclick="selectMcqBai('${b}')" class="px-3 py-2.5 rounded-xl text-sm font-semibold border transition-colors ${state.mcqFilterBai === b ? "bg-indigo-600 border-indigo-400 text-white" : "bg-slate-800/70 border-slate-700 text-slate-300 hover:bg-slate-700"}">
+                    ${b === "ALL" ? "Tất cả (31)" : b}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-900/60 border border-slate-700/80 rounded-2xl p-4">
+              <div>
+                <p class="text-sm font-semibold text-white">Đồng hồ 20 giây / câu</p>
+                <p class="text-xs text-slate-400">Tạo áp lực nhẹ như đi thi thật</p>
+              </div>
+              <button onclick="state.mcqUseTimer = !state.mcqUseTimer; showMcqSetup();" class="w-12 h-7 rounded-full transition-colors p-1 ${state.mcqUseTimer ? "bg-indigo-600" : "bg-slate-700"}">
+                <div class="w-5 h-5 rounded-full bg-white shadow transform transition-transform ${state.mcqUseTimer ? "translate-x-5" : "translate-x-0"}"></div>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="startMcq(false)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold shadow-lg shadow-indigo-500/25 transition-all">
+            Bắt đầu chơi ngay
+          </button>
+        </section>
+      `);
+    }
+
+    function selectMcqBai(bai) {
+      state.mcqFilterBai = bai;
+      showMcqSetup();
+    }
+
+    function startMcq(onlyWrong) {
+      stopTimer();
+      playTone("click");
+      state.mode = "mcq";
+      state.mcqOnlyWrong = onlyWrong;
+
+      let pool = MCQ_DATA;
+      if (onlyWrong) {
+        pool = MCQ_DATA.filter(item => progress.mcqWrong.includes(item.id));
+      } else if (state.mcqFilterBai !== "ALL") {
+        pool = MCQ_DATA.filter(item => item.bai === state.mcqFilterBai);
+      }
+
+      if (pool.length === 0) {
+        showHome();
+        return;
+      }
+
+      // Shuffle questions and their options while keeping track of the right answer
+      state.mcqList = shuffle(pool).map(item => {
+        const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const shuffledOpts = shuffle(tagged);
+        return {
+          ...item,
+          shuffledOpts,
+          correctShuffledIdx: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      state.mcqIdx = 0;
+      state.mcqScore = 0;
+      state.mcqStreak = 0;
+      state.mcqMaxStreak = 0;
+      state.mcqHearts = 5;
+      state.mcqCorrectCount = 0;
+      renderMcqQuestion();
+    }
+
+    function renderMcqQuestion() {
+      stopTimer();
+      const item = state.mcqList[state.mcqIdx];
+      state.mcqAnswered = false;
+      state.mcqTimerVal = 20;
+
+      const heartsHtml = Array.from({ length: 5 }, (_, i) =>
+        `<span class="text-sm ${i < state.mcqHearts ? "text-rose-400" : "text-slate-700"}">♥</span>`
+      ).join("");
+
+      const pct = Math.round(((state.mcqIdx) / state.mcqList.length) * 100);
+      const letters = ["A", "B", "C", "D"];
+
+      setView(`
+        <div class="space-y-4">
+          <!-- HUD -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <button onclick="showHome()" class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300">
+              ← Thoát
+            </button>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1 bg-slate-900/70 border border-slate-700 rounded-xl px-2.5 py-1.5" title="Tim còn lại">
+                ${heartsHtml}
+              </div>
+              <div class="bg-slate-900/70 border border-slate-700 rounded-xl px-3 py-1.5 font-bold text-amber-300">
+                ${state.mcqScore} đ ${state.mcqStreak >= 2 ? `<span class="text-xs text-emerald-400 ml-1">x${Math.min(3, 1 + Math.floor(state.mcqStreak / 2))}</span>` : ""}
+              </div>
+              ${state.mcqUseTimer ? `
+                <div id="mcq-timer-badge" class="bg-indigo-500/20 border border-indigo-400/40 rounded-xl px-3 py-1.5 font-bold text-indigo-200 tabular-nums">
+                  ${state.mcqTimerVal}s
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-500 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <!-- Question Card -->
+          <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">
+                  Câu ${state.mcqIdx + 1}/${state.mcqList.length} (Đề: #${item.num})
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${getBaiBadgeClass(item.bai)}">
+                  ${item.bai}
+                </span>
+                ${item.isCalc ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">Tính GDP</span>` : ""}
+              </div>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-5">${item.q}</h2>
+
+            <div class="grid grid-cols-1 gap-2.5" id="mcq-options">
+              ${item.shuffledOpts.map((opt, idx) => `
+                <button id="mcq-opt-${idx}" onclick="answerMcq(${idx})"
+                  class="btn-choice w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-800/65 border border-slate-700 text-slate-100 text-sm sm:text-base">
+                  <span class="w-7 h-7 rounded-lg bg-slate-900/90 border border-slate-600 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0 mt-0.5">${letters[idx]}</span>
+                  <span class="leading-snug">${opt.text}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <!-- Feedback Box -->
+            <div id="mcq-feedback" class="hidden mt-5 rounded-2xl p-4 border"></div>
+
+            <!-- Next Button -->
+            <div id="mcq-next-wrap" class="hidden mt-4 flex justify-end">
+              <button onclick="nextMcq()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
+                ${state.mcqIdx + 1 >= state.mcqList.length ? "Xem kết quả →" : "Câu tiếp theo →"}
+              </button>
+            </div>
+          </section>
+        </div>
+      `);
+
+      if (state.mcqUseTimer) {
+        state.mcqTimerId = setInterval(() => {
+          state.mcqTimerVal--;
+          const el = document.getElementById("mcq-timer-badge");
+          if (el) {
+            el.textContent = `${state.mcqTimerVal}s`;
+            if (state.mcqTimerVal <= 5) {
+              el.className = "bg-rose-500/25 border border-rose-400/50 rounded-xl px-3 py-1.5 font-bold text-rose-200 tabular-nums";
+            }
+          }
+          if (state.mcqTimerVal <= 0) {
+            stopTimer();
+            if (!state.mcqAnswered) answerMcq(-1); // Timeout
+          }
+        }, 1000);
+      }
+    }
+
+    function answerMcq(chosenIdx) {
+      if (state.mcqAnswered) return;
+      state.mcqAnswered = true;
+      stopTimer();
+
+      const item = state.mcqList[state.mcqIdx];
+      const isCorrect = chosenIdx === item.correctShuffledIdx;
+
+      // Disable all buttons and color them
+      item.shuffledOpts.forEach((_, idx) => {
+        const btn = document.getElementById(`mcq-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.correctShuffledIdx) {
+          btn.className = "w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-100 text-sm sm:text-base pulse-good";
+        } else if (idx === chosenIdx) {
+          btn.className = "w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-rose-500/20 border border-rose-400 text-rose-100 text-sm sm:text-base";
+        } else {
+          btn.className = "w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-900/40 border border-slate-800 text-slate-500 text-sm sm:text-base";
+        }
+      });
+
+      const fb = document.getElementById("mcq-feedback");
+      if (isCorrect) {
+        playTone("good");
+        state.mcqStreak++;
+        state.mcqMaxStreak = Math.max(state.mcqMaxStreak, state.mcqStreak);
+        state.mcqCorrectCount++;
+        const mult = Math.min(3, 1 + Math.floor(state.mcqStreak / 2));
+        const earned = 10 * mult;
+        state.mcqScore += earned;
+
+        if (!progress.mcqMastered.includes(item.id)) progress.mcqMastered.push(item.id);
+        progress.mcqWrong = progress.mcqWrong.filter(id => id !== item.id);
+
+        fb.className = "mt-5 rounded-2xl p-4 border bg-emerald-500/10 border-emerald-500/35 text-emerald-100 text-sm fade-in";
+        fb.innerHTML = `<p class="font-bold text-emerald-300 mb-1">Chính xác! +${earned} điểm ${mult > 1 ? `(Combo x${mult})` : ""}</p><p class="text-slate-200">${item.exp}</p>`;
+      } else {
+        playTone("bad");
+        state.mcqStreak = 0;
+        if (state.mcqHearts > 0) state.mcqHearts--;
+        if (!progress.mcqWrong.includes(item.id)) progress.mcqWrong.push(item.id);
+
+        const msg = chosenIdx === -1 ? "Hết giờ mất rồi!" : "Chưa đúng rồi!";
+        fb.className = "mt-5 rounded-2xl p-4 border bg-rose-500/10 border-rose-500/35 text-rose-100 text-sm fade-in";
+        fb.innerHTML = `<p class="font-bold text-rose-300 mb-1">${msg} (Đã lưu vào Sổ tay câu sai)</p><p class="text-slate-200">${item.exp}</p>`;
+      }
+
+      saveProgress();
+      document.getElementById("mcq-next-wrap").classList.remove("hidden");
+    }
+
+    function nextMcq() {
+      if (state.mcqHearts <= 0 && !state.mcqOnlyWrong) {
+        renderMcqSummary(true);
+        return;
+      }
+      if (state.mcqIdx + 1 >= state.mcqList.length) {
+        renderMcqSummary(false);
+        return;
+      }
+      state.mcqIdx++;
+      renderMcqQuestion();
+    }
+
+    function renderMcqSummary(outOfHearts) {
+      stopTimer();
+      if (state.mcqScore > progress.mcqHighScore) {
+        progress.mcqHighScore = state.mcqScore;
+        saveProgress();
+      }
+      const total = state.mcqList.length;
+      const pct = Math.round((state.mcqCorrectCount / total) * 100);
+
+      setView(`
+        <section class="glass-card rounded-3xl p-6 sm:p-8 text-center max-w-lg mx-auto">
+          <div class="w-16 h-16 mx-auto rounded-2xl ${outOfHearts ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"} flex items-center justify-center text-3xl mb-4">
+            ${outOfHearts ? "💔" : "🏆"}
+          </div>
+          <h2 class="text-2xl font-extrabold text-white mb-1">${outOfHearts ? "Hết tim mất rồi!" : "Hoàn thành lượt chơi!"}</h2>
+          <p class="text-sm text-slate-400 mb-6">${outOfHearts ? "Không sao, làm lại để phá kỷ lục nhé." : "Bạn đã đi hết lượt câu hỏi trắc nghiệm này."}</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-3">
+              <p class="text-xs text-slate-400">Điểm</p>
+              <p class="text-xl font-extrabold text-amber-300">${state.mcqScore}</p>
+            </div>
+            <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-3">
+              <p class="text-xs text-slate-400">Chính xác</p>
+              <p class="text-xl font-extrabold text-emerald-300">${pct}%</p>
+            </div>
+            <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-3">
+              <p class="text-xs text-slate-400">Combo max</p>
+              <p class="text-xl font-extrabold text-indigo-300">${state.mcqMaxStreak}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+            <button onclick="startMcq(${state.mcqOnlyWrong})" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors">
+              Chơi lại
+            </button>
+            ${progress.mcqWrong.length > 0 ? `
+              <button onclick="startMcq(true)" class="px-5 py-3 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white font-semibold text-sm transition-colors">
+                Ôn ${progress.mcqWrong.length} câu sai
+              </button>
+            ` : ""}
+            <button onclick="showHome()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+              Trang chủ
+            </button>
+          </div>
+        </section>
+      `);
+    }
+
+    // =========================================================
+    // 7. CHẾ ĐỘ 2: THẨM ĐỊNH ĐÚNG – SAI (THANG ĐIỂM 2025+)
+    // =========================================================
+    function startTf(onlyWrong) {
+      stopTimer();
+      playTone("click");
+      state.mode = "tf";
+      state.tfOnlyWrong = onlyWrong;
+      state.tfList = onlyWrong
+        ? TF_DATA.filter(q => progress.tfWrong.includes(q.id))
+        : [...TF_DATA];
+
+      if (state.tfList.length === 0) {
+        showHome();
+        return;
+      }
+
+      state.tfIdx = 0;
+      state.tfChoices = [null, null, null, null];
+      state.tfTotalScore = 0;
+      state.tfQuestionDone = false;
+      state.tfScoresMap = {}; // lưu điểm từng câu trong lượt chơi để cộng tổng chính xác khi đổi câu
+      state.tfChoicesMap = {}; // lưu lựa chọn từng câu khi đổi qua lại
+      renderTfView();
+    }
+
+    function jumpTfQuestion(newIdx) {
+      if (newIdx < 0 || newIdx >= state.tfList.length) return;
+      playTone("click");
+      state.tfIdx = newIdx;
+      const q = state.tfList[state.tfIdx];
+      const saved = state.tfChoicesMap[q.id];
+      if (saved) {
+        state.tfChoices = [...saved.choices];
+        state.tfQuestionDone = saved.done;
+      } else {
+        state.tfChoices = [null, null, null, null];
+        state.tfQuestionDone = false;
+      }
+      renderTfView();
+    }
+
+    function renderTfView() {
+      const q = state.tfList[state.tfIdx];
+      const allPicked = state.tfChoices.every(v => v !== null);
+      const correctCnt = state.tfQuestionDone
+        ? q.items.filter((it, idx) => state.tfChoices[idx] === it.ans).length
+        : 0;
+
+      // Tính tổng điểm từ tfScoresMap
+      state.tfTotalScore = Object.values(state.tfScoresMap || {}).reduce((a, b) => a + b, 0);
+
+      // Thanh chọn đổi câu nhanh
+      const navPills = state.tfList.map((item, idx) => {
+        const doneObj = state.tfChoicesMap && state.tfChoicesMap[item.id];
+        const isCurrent = idx === state.tfIdx;
+        let cls = "bg-slate-800/80 border-slate-700 text-slate-300 hover:border-emerald-400";
+        if (doneObj && doneObj.done) {
+          const sc = state.tfScoresMap[item.id] || 0;
+          cls = sc === 1
+            ? "bg-emerald-500/20 border-emerald-400/60 text-emerald-200"
+            : "bg-rose-500/20 border-rose-400/60 text-rose-200";
+        }
+        if (isCurrent) {
+          cls += " ring-2 ring-indigo-400 font-bold";
+        }
+        return `<button onclick="jumpTfQuestion(${idx})" class="min-w-[2.4rem] h-9 px-2 rounded-xl text-sm border transition-all ${cls}">${item.num}</button>`;
+      }).join("");
+
+      const itemsHtml = q.items.map((it, idx) => {
+        const picked = state.tfChoices[idx];
+        const isOk = state.tfQuestionDone && picked === it.ans;
+        const boxCls = state.tfQuestionDone
+          ? (isOk ? "bg-emerald-500/10 border-emerald-500/40" : "bg-rose-500/10 border-rose-500/40")
+          : "bg-slate-900/60 border-slate-700/80";
+
+        return `
+          <div class="rounded-2xl border p-4 sm:p-5 transition-colors ${boxCls}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-base sm:text-lg text-slate-100 leading-relaxed flex-1">
+                <strong class="text-indigo-300 mr-1.5">${it.key})</strong>${it.text}
+              </p>
+              <div class="flex items-center gap-2 shrink-0">
+                <button ${state.tfQuestionDone ? "disabled" : ""} onclick="pickTfSub(${idx}, true)"
+                  class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border transition-all ${picked === true ? "bg-emerald-600 border-emerald-400 text-white shadow-sm" : "bg-slate-800 border-slate-600 text-slate-200 hover:border-emerald-400"}">
+                  ✓ Đúng
+                </button>
+                <button ${state.tfQuestionDone ? "disabled" : ""} onclick="pickTfSub(${idx}, false)"
+                  class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border transition-all ${picked === false ? "bg-rose-600 border-rose-400 text-white shadow-sm" : "bg-slate-800 border-slate-600 text-slate-200 hover:border-rose-400"}">
+                  ✗ Sai
+                </button>
+              </div>
+            </div>
+            ${state.tfQuestionDone ? `
+              <p class="text-sm sm:text-base text-slate-300 mt-3 pt-2.5 border-t border-white/10">
+                <strong class="${it.ans ? "text-emerald-300" : "text-rose-300"}">Đáp án: ${it.ans ? "Đúng" : "Sai"}</strong>
+                ${picked !== it.ans ? ` <span class="text-rose-300">(Bạn chọn ${picked ? "Đúng" : "Sai"})</span>` : ""}
+                • ${it.exp}
+              </p>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const actionHtml = !state.tfQuestionDone
+        ? `
+          <button onclick="checkTfQuestion()" ${allPicked ? "" : "disabled"}
+            class="w-full mt-5 py-3.5 rounded-2xl font-bold text-base transition-all ${allPicked ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/20" : "bg-slate-800 text-slate-500 cursor-not-allowed"}">
+            ${allPicked ? "Chấm điểm cả 4 ý" : "Chọn đủ Đúng / Sai cho cả 4 ý nhé"}
+          </button>
+        `
+        : `
+          <div class="rounded-2xl p-4 mt-5 border ${correctCnt === 4 ? "bg-emerald-500/15 border-emerald-500/40" : "bg-amber-500/10 border-amber-500/35"} flex flex-wrap items-center justify-between gap-2">
+            <p class="font-bold text-base sm:text-lg text-white">
+              Đúng ${correctCnt}/4 ý → <span class="text-amber-300">+${calcTfPoint(correctCnt).toFixed(2).replace(".", ",")} điểm</span>
+            </p>
+            <button onclick="retryCurrentTf()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-bold text-slate-200">
+              Làm lại câu này
+            </button>
+          </div>
+        `;
+
+      setView(`
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="showHome()" class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-sm font-bold">
+              ← Thoát
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full border ${getBaiBadgeClass(q.bai)}">${q.bai}</span>
+              <span class="text-sm font-bold bg-slate-900/70 border border-slate-700 rounded-xl px-3.5 py-1.5 text-amber-300">
+                Tổng: ${state.tfTotalScore.toFixed(2).replace(".", ",")} đ
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Question Switcher -->
+          <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs sm:text-sm font-bold text-slate-400 mr-1">Đổi câu:</span>
+            ${navPills}
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-slate-200">Câu ${state.tfIdx + 1}/${state.tfList.length} (Đề: Câu ${q.num})</h2>
+            </div>
+
+            <!-- Fixed Passage -->
+            <div class="passage-box rounded-2xl p-4 sm:p-6 mb-5 text-base sm:text-lg text-slate-200 leading-relaxed">
+              ${q.passage}
+            </div>
+
+            <!-- All 4 statements at once -->
+            <div class="space-y-3.5">
+              ${itemsHtml}
+            </div>
+
+            ${actionHtml}
+
+            <div class="flex items-center justify-between gap-2 pt-5 mt-5 border-t border-slate-800">
+              <button onclick="jumpTfQuestion(${state.tfIdx - 1})" ${state.tfIdx === 0 ? "disabled" : ""}
+                class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 transition-colors">
+                ← Câu trước
+              </button>
+              <button onclick="nextTfQuestion()"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+                ${state.tfIdx + 1 >= state.tfList.length ? "Xem tổng kết →" : "Câu tiếp →"}
+              </button>
+            </div>
+          </section>
+        </div>
+      `);
+    }
+
+    function pickTfSub(subIdx, val) {
+      if (state.tfQuestionDone) return;
+      playTone("click");
+      state.tfChoices[subIdx] = val;
+      const q = state.tfList[state.tfIdx];
+      state.tfChoicesMap[q.id] = { choices: [...state.tfChoices], done: false };
+      renderTfView();
+    }
+
+    function checkTfQuestion() {
+      const q = state.tfList[state.tfIdx];
+      if (!state.tfChoices.every(v => v !== null)) return;
+      state.tfQuestionDone = true;
+      const correctCnt = q.items.filter((it, idx) => state.tfChoices[idx] === it.ans).length;
+      const pts = calcTfPoint(correctCnt);
+
+      state.tfScoresMap[q.id] = pts;
+      state.tfChoicesMap[q.id] = { choices: [...state.tfChoices], done: true };
+
+      const prevBest = progress.tfBestScores[q.id] || 0;
+      if (pts > prevBest) progress.tfBestScores[q.id] = pts;
+
+      if (correctCnt === 4) {
+        playTone("good");
+        progress.tfWrong = progress.tfWrong.filter(id => id !== q.id);
+      } else {
+        playTone("bad");
+        if (!progress.tfWrong.includes(q.id)) progress.tfWrong.push(q.id);
+      }
+      saveProgress();
+      renderTfView();
+    }
+
+    function retryCurrentTf() {
+      const q = state.tfList[state.tfIdx];
+      playTone("click");
+      state.tfChoices = [null, null, null, null];
+      state.tfQuestionDone = false;
+      delete state.tfScoresMap[q.id];
+      delete state.tfChoicesMap[q.id];
+      renderTfView();
+    }
+
+    function nextTfQuestion() {
+      if (state.tfIdx + 1 >= state.tfList.length) {
+        const maxPts = state.tfList.length;
+        state.tfTotalScore = Object.values(state.tfScoresMap || {}).reduce((a, b) => a + b, 0);
+        setView(`
+          <section class="glass-card rounded-3xl p-6 sm:p-8 text-center max-w-lg mx-auto">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-3xl mb-4">🎯</div>
+            <h2 class="text-2xl font-extrabold text-white mb-1">Hoàn thành Đúng – Sai!</h2>
+            <p class="text-sm text-slate-400 mb-6">Điểm theo thang chấm chuẩn THPT 2025+</p>
+            <div class="bg-slate-900/70 border border-slate-700 rounded-2xl p-5 mb-6">
+              <p class="text-xs text-slate-400 mb-1">Tổng điểm đạt được</p>
+              <p class="text-3xl font-extrabold text-amber-300">${state.tfTotalScore.toFixed(2).replace(".", ",")} / ${maxPts},00 đ</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+              <button onclick="startTf(${state.tfOnlyWrong})" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+                Làm lại
+              </button>
+              <button onclick="showHome()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+                Trang chủ
+              </button>
+            </div>
+          </section>
+        `);
+        return;
+      }
+      jumpTfQuestion(state.tfIdx + 1);
+    }
+
+    // =========================================================
+    // 8. CHẾ ĐỘ 3: THẺ LẬT TỰ LUẬN
+    // =========================================================
+    function startEssay() {
+      stopTimer();
+      playTone("click");
+      state.mode = "essay";
+      state.essayIdx = 0;
+      state.essayFlipped = false;
+      renderEssayView();
+    }
+
+    function renderEssayView() {
+      const card = ESSAY_DATA[state.essayIdx];
+      const isMastered = progress.essayMastered.includes(card.id);
+
+      setView(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="showHome()" class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm">
+              ← Trang chủ
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${getBaiBadgeClass(card.bai)}">${card.bai}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isMastered ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-300"}">
+                ${isMastered ? "✓ Đã nắm" : "Đang ôn"}
+              </span>
+            </div>
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Tình huống ${card.num}/${ESSAY_DATA.length}</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mb-3">${card.title}</h2>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line bg-slate-950/60 border border-slate-800 rounded-2xl p-4 mb-4">${card.prompt}</p>
+
+            ${!state.essayFlipped ? `
+              <textarea rows="3" placeholder="Nháp nhanh các ý chính / từ khóa bạn nhớ (không bắt buộc)..."
+                class="w-full rounded-2xl bg-slate-900/70 border border-slate-700 focus:border-indigo-400 focus:outline-none p-3.5 text-sm text-slate-100 placeholder-slate-500 mb-4"></textarea>
+              <button onclick="flipEssay()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm transition-all">
+                Lật xem gợi ý & từ khóa ăn điểm
+              </button>
+            ` : `
+              <div class="rounded-2xl bg-indigo-950/40 border border-indigo-500/35 p-4 mb-4 fade-in">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Gợi ý trả lời (từ khóa được tô vàng)</p>
+                ${card.answerHtml}
+              </div>
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <button onclick="markEssay(false)" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-sm transition-colors">
+                  Cần ôn lại
+                </button>
+                <button onclick="markEssay(true)" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+                  ✓ Đã nắm chắc
+                </button>
+              </div>
+            `}
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800">
+              <button onclick="stepEssay(-1)" ${state.essayIdx === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200">
+                ← Thẻ trước
+              </button>
+              <span class="text-xs text-slate-400">${state.essayIdx + 1} / ${ESSAY_DATA.length}</span>
+              <button onclick="stepEssay(1)" ${state.essayIdx === ESSAY_DATA.length - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200">
+                Thẻ sau →
+              </button>
+            </div>
+          </section>
+        </div>
+      `);
+    }
+
+    function flipEssay() {
+      playTone("click");
+      state.essayFlipped = true;
+      renderEssayView();
+    }
+
+    function markEssay(mastered) {
+      const id = ESSAY_DATA[state.essayIdx].id;
+      if (mastered) {
+        playTone("good");
+        if (!progress.essayMastered.includes(id)) progress.essayMastered.push(id);
+      } else {
+        playTone("click");
+        progress.essayMastered = progress.essayMastered.filter(x => x !== id);
+      }
+      saveProgress();
+      if (state.essayIdx < ESSAY_DATA.length - 1) {
+        state.essayIdx++;
+        state.essayFlipped = false;
+      }
+      renderEssayView();
+    }
+
+    function stepEssay(delta) {
+      const next = state.essayIdx + delta;
+      if (next < 0 || next >= ESSAY_DATA.length) return;
+      playTone("click");
+      state.essayIdx = next;
+      state.essayFlipped = false;
+      renderEssayView();
+    }
+
+    // =========================================================
+    // 9. SỔ TAY CÂU SAI
+    // =========================================================
+    function showWrongHub() {
+      stopTimer();
+      const mcqCount = progress.mcqWrong.length;
+      const tfCount = progress.tfWrong.length;
+
+      setView(`
+        <section class="glass-card rounded-3xl p-6 max-w-xl mx-auto">
+          <button onclick="showHome()" class="text-xs text-slate-400 hover:text-white mb-4 inline-flex items-center gap-1">
+            ← Về trang chủ
+          </button>
+          <h2 class="text-xl font-extrabold text-white mb-1">Sổ tay câu sai</h2>
+          <p class="text-sm text-slate-400 mb-6">Tự động lưu những câu bạn làm nhầm hoặc chưa đạt trọn 4/4 ý.</p>
+
+          ${mcqCount === 0 && tfCount === 0 ? `
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 text-center">
+              <p class="text-3xl mb-2">✨</p>
+              <p class="font-bold text-emerald-300">Sổ tay đang trống!</p>
+              <p class="text-xs text-slate-300 mt-1">Hãy chơi Trắc nghiệm hoặc Đúng–Sai, nếu có câu sai hệ thống sẽ tự gom về đây.</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <button onclick="startMcq(true)" ${mcqCount === 0 ? "disabled" : ""}
+                class="w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${mcqCount > 0 ? "bg-slate-800/80 hover:border-rose-400/60 border-slate-700 text-white" : "bg-slate-900/40 border-slate-800 text-slate-500 cursor-not-allowed"}">
+                <div class="text-left">
+                  <p class="font-bold text-sm">Ôn lại Trắc nghiệm sai</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Trả lời đúng sẽ tự động gỡ khỏi sổ tay</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${mcqCount > 0 ? "bg-rose-500/20 text-rose-300" : "bg-slate-800 text-slate-500"}">${mcqCount} câu</span>
+              </button>
+
+              <button onclick="startTf(true)" ${tfCount === 0 ? "disabled" : ""}
+                class="w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${tfCount > 0 ? "bg-slate-800/80 hover:border-rose-400/60 border-slate-700 text-white" : "bg-slate-900/40 border-slate-800 text-slate-500 cursor-not-allowed"}">
+                <div class="text-left">
+                  <p class="font-bold text-sm">Ôn lại Đúng – Sai chưa trọn điểm</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Đạt 4/4 ý đúng sẽ tự động gỡ khỏi sổ tay</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${tfCount > 0 ? "bg-rose-500/20 text-rose-300" : "bg-slate-800 text-slate-500"}">${tfCount} câu</span>
+              </button>
+            </div>
+          `}
+        </section>
+      `);
+    }
+
+    // =========================================================
+    // 10. MODAL ĐẶT LẠI TIẾN ĐỘ
+    // =========================================================
+    function openResetModal() {
+      const m = document.getElementById("reset-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById("reset-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      progress = loadProgress();
+      closeResetModal();
+      showHome();
+    }
+
+    // =========================================================
+    // 11. CHẾ ĐỘ ÔN TẬP (CHỌN CÂU TỰ DO)
+    // =========================================================
+    function showPracticeBrowser(tab, filterBai) {
+      stopTimer();
+      state.mode = "practice_list";
+      if (tab) state.practiceTab = tab;
+      if (filterBai) state.practiceFilterBai = filterBai;
+
+      const t = state.practiceTab;
+      const fb = state.practiceFilterBai;
+
+      const filterFn = item => fb === "ALL" || item.bai === fb;
+      let listHtml = "";
+
+      if (t === "mcq") {
+        const items = MCQ_DATA.map((item, idx) => ({ item, idx })).filter(x => filterFn(x.item));
+        listHtml = `
+          <div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            ${items.map(({ item, idx }) => {
+              const isWrong = progress.mcqWrong.includes(item.id);
+              const isDone = progress.mcqMastered.includes(item.id);
+              let cls = "bg-slate-800/70 border-slate-700 text-slate-200 hover:border-cyan-400";
+              if (isWrong) cls = "bg-rose-500/15 border-rose-500/50 text-rose-200 hover:border-rose-400";
+              else if (isDone) cls = "bg-emerald-500/15 border-emerald-500/45 text-emerald-200 hover:border-emerald-300";
+              return `
+                <button onclick="openPracticeMcq(${idx})" class="rounded-xl border py-3 px-2 text-center transition-all hover:-translate-y-0.5 ${cls}">
+                  <div class="text-sm font-extrabold">#${item.num}</div>
+                  <div class="text-[11.5px] opacity-75 mt-0.5">${item.bai}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (t === "tf") {
+        const items = TF_DATA.map((item, idx) => ({ item, idx })).filter(x => filterFn(x.item));
+        listHtml = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            ${items.map(({ item, idx }) => {
+              const best = progress.tfBestScores[item.id];
+              const isWrong = progress.tfWrong.includes(item.id);
+              let cls = "bg-slate-800/70 border-slate-700 text-slate-200 hover:border-cyan-400";
+              let statusText = "Chưa làm";
+              if (best === 1) {
+                cls = "bg-emerald-500/15 border-emerald-500/45 text-emerald-200 hover:border-emerald-300";
+                statusText = "1,00 đ";
+              } else if (isWrong || best !== undefined) {
+                cls = "bg-rose-500/15 border-rose-500/50 text-rose-200 hover:border-rose-400";
+                statusText = best !== undefined ? `${best.toFixed(2).replace(".", ",")} đ` : "Cần ôn";
+              }
+              return `
+                <button onclick="openPracticeTf(${idx})" class="rounded-2xl border p-3.5 text-left transition-all hover:-translate-y-0.5 ${cls}">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-sm font-extrabold">Câu ${item.num}</span>
+                    <span class="text-[11.5px] font-semibold px-1.5 py-0.5 rounded bg-black/25">${item.bai}</span>
+                  </div>
+                  <div class="text-xs opacity-80">${statusText}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const items = ESSAY_DATA.map((item, idx) => ({ item, idx })).filter(x => filterFn(x.item));
+        listHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${items.map(({ item, idx }) => {
+              const isDone = progress.essayMastered.includes(item.id);
+              const cls = isDone
+                ? "bg-emerald-500/15 border-emerald-500/45 text-emerald-100 hover:border-emerald-300"
+                : "bg-slate-800/70 border-slate-700 text-slate-200 hover:border-amber-400";
+              return `
+                <button onclick="openPracticeEssay(${idx})" class="rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 ${cls}">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider opacity-80">Câu ${item.num} • ${item.bai}</span>
+                    <span class="text-[12.65px] font-semibold">${isDone ? "✓ Đã nắm" : "Chưa nắm"}</span>
+                  </div>
+                  <div class="text-sm font-bold leading-snug">${item.title}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      setView(`
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <button onclick="showHome()" class="text-xs text-slate-400 hover:text-white inline-flex items-center gap-1">
+              ← Về trang chủ
+            </button>
+            <div class="flex items-center gap-3 text-[12.65px] text-slate-400">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/50 inline-block"></span>Đã nắm</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/50 inline-block"></span>Hay sai</span>
+            </div>
+          </div>
+
+          <h2 class="text-xl font-extrabold text-white mb-1">Chế độ Ôn tập – Chọn câu</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mb-5">Chạm vào bất kỳ câu nào để luyện ngay, không tính giờ và không bị trừ tim.</p>
+
+          <!-- Tabs -->
+          <div class="grid grid-cols-3 gap-2 bg-slate-900/70 p-1.5 rounded-2xl border border-slate-800 mb-4">
+            <button onclick="showPracticeBrowser('mcq', null)" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${t === 'mcq' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}">
+              Trắc nghiệm (31)
+            </button>
+            <button onclick="showPracticeBrowser('tf', null)" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${t === 'tf' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">
+              Đúng–Sai (10)
+            </button>
+            <button onclick="showPracticeBrowser('essay', null)" class="py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${t === 'essay' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white'}">
+              Tự luận (6)
+            </button>
+          </div>
+
+          <!-- Filter by Bài -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${["ALL", "Bài 1", "Bài 4", "Bài 6"].map(b => `
+              <button onclick="showPracticeBrowser(null, '${b}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${fb === b ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200' : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-white'}">
+                ${b === "ALL" ? "Tất cả bài" : b}
+              </button>
+            `).join("")}
+          </div>
+
+          ${listHtml}
+        </section>
+      `);
+    }
+
+    function openPracticeMcq(idx) {
+      playTone("click");
+      state.practiceMcqIdx = idx;
+      state.practiceMcqAnswered = false;
+      state.practiceMcqChosen = -1;
+      renderPracticeMcq();
+    }
+
+    function renderPracticeMcq() {
+      const idx = state.practiceMcqIdx;
+      const item = MCQ_DATA[idx];
+      const letters = ["A", "B", "C", "D"];
+
+      setView(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="showPracticeBrowser('mcq', null)" class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm">
+              ← Danh sách câu
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${getBaiBadgeClass(item.bai)}">${item.bai}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Ôn tập</span>
+            </div>
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-200">
+                Đề: Câu #${item.num} (${idx + 1}/${MCQ_DATA.length})
+              </span>
+              ${!state.practiceMcqAnswered ? `
+                <button onclick="answerPracticeMcq(-2)" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                  Hiện đáp án ngay
+                </button>
+              ` : ""}
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-5">${item.q}</h2>
+
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((optText, oIdx) => {
+                let cls = "btn-choice bg-slate-800/65 border-slate-700 text-slate-100";
+                if (state.practiceMcqAnswered) {
+                  if (oIdx === item.ans) cls = "bg-emerald-500/20 border-emerald-400 text-emerald-100";
+                  else if (oIdx === state.practiceMcqChosen) cls = "bg-rose-500/20 border-rose-400 text-rose-100";
+                  else cls = "bg-slate-900/40 border-slate-800 text-slate-500";
+                }
+                return `
+                  <button ${state.practiceMcqAnswered ? "disabled" : ""} onclick="answerPracticeMcq(${oIdx})"
+                    class="w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl border text-sm sm:text-base ${cls}">
+                    <span class="w-7 h-7 rounded-lg bg-slate-900/90 border border-slate-600 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0 mt-0.5">${letters[oIdx]}</span>
+                    <span class="leading-snug">${optText}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${state.practiceMcqAnswered ? `
+              <div class="mt-5 rounded-2xl p-4 border fade-in ${state.practiceMcqChosen === item.ans ? 'bg-emerald-500/10 border-emerald-500/35' : 'bg-indigo-500/10 border-indigo-500/35'}">
+                <p class="font-bold text-sm mb-1 ${state.practiceMcqChosen === item.ans ? 'text-emerald-300' : 'text-amber-300'}">
+                  ${state.practiceMcqChosen === item.ans ? "Chính xác!" : `Đáp án đúng: ${letters[item.ans]}`}
+                </p>
+                <p class="text-sm text-slate-200">${item.exp}</p>
+              </div>
+            ` : ""}
+
+            <div class="flex items-center justify-between pt-4 mt-5 border-t border-slate-800">
+              <button onclick="openPracticeMcq(${idx - 1})" ${idx === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200">
+                ← Câu trước
+              </button>
+              <button onclick="openPracticeMcq(${idx + 1})" ${idx === MCQ_DATA.length - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white">
+                Câu tiếp →
+              </button>
+            </div>
+          </section>
+        </div>
+      `);
+    }
+
+    function answerPracticeMcq(chosenIdx) {
+      if (state.practiceMcqAnswered) return;
+      state.practiceMcqAnswered = true;
+      state.practiceMcqChosen = chosenIdx;
+
+      const item = MCQ_DATA[state.practiceMcqIdx];
+      if (chosenIdx === item.ans) {
+        playTone("good");
+        if (!progress.mcqMastered.includes(item.id)) progress.mcqMastered.push(item.id);
+        progress.mcqWrong = progress.mcqWrong.filter(id => id !== item.id);
+        saveProgress();
+      } else if (chosenIdx >= 0) {
+        playTone("bad");
+        if (!progress.mcqWrong.includes(item.id)) progress.mcqWrong.push(item.id);
+        saveProgress();
+      } else {
+        playTone("click");
+      }
+      renderPracticeMcq();
+    }
+
+    function openPracticeTf(idx) {
+      playTone("click");
+      state.practiceTfIdx = idx;
+      state.practiceTfChoices = [null, null, null, null];
+      state.practiceTfChecked = false;
+      renderPracticeTf();
+    }
+
+    function renderPracticeTf() {
+      const idx = state.practiceTfIdx;
+      const q = TF_DATA[idx];
+      const allPicked = state.practiceTfChoices.every(v => v !== null);
+      const correctCnt = state.practiceTfChecked ? q.items.filter((it, i) => state.practiceTfChoices[i] === it.ans).length : 0;
+
+      setView(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="showPracticeBrowser('tf', null)" class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm">
+              ← Danh sách câu
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${getBaiBadgeClass(q.bai)}">${q.bai}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Ôn tập</span>
+            </div>
+          </div>
+
+          <section class="glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-slate-200">Đề: Câu ${q.num} (${idx + 1}/${TF_DATA.length})</h2>
+              ${!state.practiceTfChecked ? `
+                <button onclick="revealPracticeTf()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                  Xem đáp án ngay
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="passage-box rounded-2xl p-4 sm:p-5 mb-5 text-sm sm:text-[17.25px] text-slate-200">
+              ${q.passage}
+            </div>
+
+            <div class="space-y-3">
+              ${q.items.map((it, i) => {
+                const picked = state.practiceTfChoices[i];
+                const isOk = state.practiceTfChecked && picked === it.ans;
+                const boxCls = state.practiceTfChecked
+                  ? (isOk ? "bg-emerald-500/10 border-emerald-500/35" : "bg-rose-500/10 border-rose-500/35")
+                  : "bg-slate-900/60 border-slate-700/80";
+                return `
+                  <div class="rounded-2xl border p-3.5 sm:p-4 ${boxCls}">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <p class="text-sm text-slate-100 leading-snug"><strong class="text-indigo-300 mr-1">${it.key})</strong>${it.text}</p>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button ${state.practiceTfChecked ? "disabled" : ""} onclick="pickPracticeTfSub(${i}, true)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${picked === true ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'}">
+                          Đúng
+                        </button>
+                        <button ${state.practiceTfChecked ? "disabled" : ""} onclick="pickPracticeTfSub(${i}, false)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${picked === false ? 'bg-rose-600 border-rose-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700'}">
+                          Sai
+                        </button>
+                      </div>
+                    </div>
+                    ${state.practiceTfChecked ? `
+                      <p class="text-xs text-slate-300 mt-2 pt-2 border-t border-white/10">
+                        <strong class="${it.ans ? 'text-emerald-300' : 'text-rose-300'}">Đáp án: ${it.ans ? 'Đúng' : 'Sai'}</strong> • ${it.exp}
+                      </p>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            ${!state.practiceTfChecked ? `
+              <button onclick="checkPracticeTf()" ${allPicked ? "" : "disabled"}
+                class="w-full mt-5 py-3 rounded-2xl font-bold text-sm transition-colors ${allPicked ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                ${allPicked ? "Kiểm tra đáp án" : "Hãy chọn đủ Đúng/Sai cho cả 4 ý"}
+              </button>
+            ` : `
+              <div class="mt-5 rounded-2xl p-3.5 border bg-amber-500/10 border-amber-500/35 text-sm font-bold text-white text-center">
+                Kết quả: ${correctCnt}/4 ý đúng (${calcTfPoint(correctCnt).toFixed(2).replace(".", ",")} đ)
+              </div>
+            `}
+
+            <div class="flex items-center justify-between pt-4 mt-5 border-t border-slate-800">
+              <button onclick="openPracticeTf(${idx - 1})" ${idx === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200">
+                ← Câu trước
+              </button>
+              <button onclick="openPracticeTf(${idx + 1})" ${idx === TF_DATA.length - 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white">
+                Câu tiếp →
+              </button>
+            </div>
+          </section>
+        </div>
+      `);
+    }
+
+    function pickPracticeTfSub(subIdx, val) {
+      playTone("click");
+      state.practiceTfChoices[subIdx] = val;
+      renderPracticeTf();
+    }
+
+    function checkPracticeTf() {
+      const q = TF_DATA[state.practiceTfIdx];
+      state.practiceTfChecked = true;
+      const correctCnt = q.items.filter((it, i) => state.practiceTfChoices[i] === it.ans).length;
+      const pts = calcTfPoint(correctCnt);
+
+      const prevBest = progress.tfBestScores[q.id] || 0;
+      if (pts > prevBest) progress.tfBestScores[q.id] = pts;
+      if (correctCnt === 4) {
+        playTone("good");
+        progress.tfWrong = progress.tfWrong.filter(id => id !== q.id);
+      } else {
+        playTone("bad");
+        if (!progress.tfWrong.includes(q.id)) progress.tfWrong.push(q.id);
+      }
+      saveProgress();
+      renderPracticeTf();
+    }
+
+    function revealPracticeTf() {
+      const q = TF_DATA[state.practiceTfIdx];
+      state.practiceTfChoices = q.items.map(it => it.ans);
+      state.practiceTfChecked = true;
+      playTone("click");
+      renderPracticeTf();
+    }
+
+    function openPracticeEssay(idx) {
+      playTone("click");
+      state.mode = "essay";
+      state.essayIdx = idx;
+      state.essayFlipped = false;
+      renderEssayView();
+    }
+
+    // Phím tắt thông minh khi làm trắc nghiệm (1-4 / A-D để chọn, Enter để qua câu)
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+      if (state.mode !== "mcq") return;
+      const key = e.key.toLowerCase();
+      const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+      if (!state.mcqAnswered && map[key] !== undefined) {
+        answerMcq(map[key]);
+      } else if (state.mcqAnswered && key === "enter") {
+        nextMcq();
+      }
+    });
+
+    // Khởi chạy ứng dụng
+    window.addEventListener("DOMContentLoaded", showHome);
+  </script>
+</body>
+</html>
